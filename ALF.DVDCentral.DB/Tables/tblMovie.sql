@@ -4,7 +4,7 @@
     [Title] VARCHAR(50) NOT NULL, 
     [Description] VARCHAR(MAX) NOT NULL, 
     [FormatId] INT NOT NULL, 
-    [GenreId] INT NOT NULL, 
+    [DirectorId] INT NOT NULL, 
     [RatingId] INT NOT NULL, 
     [Cost] MONEY NOT NULL, 
     [InStkQty] INT NOT NULL, 
