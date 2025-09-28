@@ -85,6 +85,7 @@
     <None Include="PostDeploy\DefaultData\Movies.sql" />
     <None Include="PostDeploy\DefaultData\MovieGenres.sql" />
     <None Include="PostDeploy\DefaultData\Orders.sql" />
+    <None Include="remote.publish.xml" />
   </ItemGroup>
   <ItemGroup>
     <PreDeploy Include="PreDeploy\Script.PreDeployment1.sql" />

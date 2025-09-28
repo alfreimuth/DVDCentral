@@ -1,0 +1,11 @@
+
+Install-Package Microsoft.EntityFrameworkCore.SqlServer
+Install-Package Microsoft.EntityFrameworkCore.Tools
+Install-Package Microsoft.VisualStudio.Web.CodeGeneration.Design
+
+Scaffold-DbContext "Server=(localdb)\MSSQLLocalDB;Database=ALF.DVDCentral.DB;Integrated Security=True" Microsoft.EntityFrameworkCore.SqlServer -Context DeclarationEntities -UseDatabaseNames -force
+
+Server		: server-101521252-500211023.database.windows.net
+Database	: dvdcentraldb
+UserId		: 500211023db
+Password	: Test123!
