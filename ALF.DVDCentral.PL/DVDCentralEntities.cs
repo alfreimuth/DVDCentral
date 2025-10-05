@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ALF.DVDCentral.PL;
 
-public partial class DeclarationEntities : DbContext
+public partial class DVDCentralEntities : DbContext
 {
-    public DeclarationEntities()
+    public DVDCentralEntities()
     {
     }
 
-    public DeclarationEntities(DbContextOptions<DeclarationEntities> options)
+    public DVDCentralEntities(DbContextOptions<DVDCentralEntities> options)
         : base(options)
     {
     }
