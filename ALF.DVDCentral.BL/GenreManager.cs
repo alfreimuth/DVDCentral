@@ -11,26 +11,26 @@ namespace ALF.DVDCentral.BL
 {
     public static class GenreManager
     {
-        public static int Insert(Genre entity, bool rollback = false)
-        {
-            try
-            {
-                int results = -;
+        //public static int Insert(Genre entity, bool rollback = false)
+        //{
+        //    try
+        //    {
+        //        int results = 0;
 
-                using (DVDCentralEntities dc = new DVDCentralEntities())
-                {
-                    IDbContextTransaction transaction = null;
-                    if (rollback)
-                    {
-                        transaction = dc.Database.BeginTransaction();
-                    }
+        //        using (DVDCentralEntities dc = new DVDCentralEntities())
+        //        {
+        //            IDbContextTransaction transaction = null;
+        //            if (rollback)
+        //            {
+        //                transaction = dc.Database.BeginTransaction();
+        //            }
 
-                    tblGenre row = new tblGenre();
+        //            tblGenre row = new tblGenre();
 
-                    row.Description = entity.Description;
-                    row.Id = dc.tblGenres.Any() ? dc.tblGenres.Max(e => e.Id) + 1 : 1;
-                }
-            }
-        }
+        //            row.Description = entity.Description;
+        //            row.Id = dc.tblGenres.Any() ? dc.tblGenres.Max(e => e.Id) + 1 : 1;
+        //        }
+        //    }
+        //}
     }
 }

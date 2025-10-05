@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 
-namespace ALF.Declaration.PL.Test
+namespace ALF.DVDCentral.PL.Test
 {
     public enum DataTypes
     {

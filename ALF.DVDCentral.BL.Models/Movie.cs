@@ -14,7 +14,7 @@ namespace ALF.DVDCentral.BL.Models
         public int FormatId { get; set; }
         public int DirectorId { get; set; }
         public int RatingId { get; set; }
-        public float Cost { get; set; }
+        public double Cost { get; set; }
         public int InStkQty { get; set; }
         public string ImagePath { get; set; }
     }

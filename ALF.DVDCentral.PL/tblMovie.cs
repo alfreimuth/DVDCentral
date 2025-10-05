@@ -17,7 +17,7 @@ public partial class tblMovie
 
     public int RatingId { get; set; }
 
-    public decimal Cost { get; set; }
+    public double Cost { get; set; }
 
     public int InStkQty { get; set; }
 

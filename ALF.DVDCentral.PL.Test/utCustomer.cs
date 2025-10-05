@@ -36,4 +36,51 @@ public class utCustomer
         tblCustomer entity = dc.tblCustomers.Where(p => p.Id == 2).FirstOrDefault()!;
         Assert.IsNotNull(entity);
     }
+
+    [TestMethod]
+    public void InsertTest()
+    {
+        int expected = 1;
+
+        tblCustomer entity = new tblCustomer();
+        entity.FirstName = "Test";
+        entity.LastName = "Test";
+        entity.UserId = 1;
+        entity.Address = "Test";
+        entity.City = "Test";
+        entity.State = "TS";
+        entity.Zip = "12345";
+        entity.Phone = "123-456-7890";
+        entity.Id = -1;
+
+        dc.tblCustomers.Add(entity);
+
+        int actual = dc.SaveChanges();
+
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void DeleteTest()
+    {
+        int expected = 1;
+        tblCustomer entity = dc.tblCustomers.FirstOrDefault(p=>p.Id==2)!;
+        dc.tblCustomers.Remove(entity);
+        int actual = dc.SaveChanges();
+
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void UpdateTest()
+    {
+        int expected = 1; 
+
+        tblCustomer entity = dc.tblCustomers.FirstOrDefault(p => p.Id == 2)!;
+        entity.FirstName = "Test";
+
+        int actual = dc.SaveChanges();
+
+        Assert.AreEqual(expected, actual);
+    }
 }
