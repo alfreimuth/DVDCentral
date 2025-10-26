@@ -1,0 +1,44 @@
+**********************
+PowerShell transcript start
+Start time: 20251026182838
+**********************
+18:28:42: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Checkpoint-04)
+Removed 1652 of 1862 files [216.2 MB of 269.7 MB (402.1 MB/s)                                                        ]
+  Story: 69 - Checkpoint #4: Persistence Layer Tests - Closed
+  Story: 74 - Checkpoint #4: Business Models - Closed
+  Story: 76 - Checkpoint #4: Business Layer - Closed
+  Story: 82 - Checkpoint #4: Business Layer Tests - Closed
+  Story: 87 - Checkpoint #4: User Interface - Closed
+18:28:45: DVDCentral Project (DVDCentral\Checkpoint-04) : Stories: 5 Tasks: 16
+18:28:45: Commits between 10/12/2025 18:28:45 and 10/27/2025 18:28:45 : 1
+Total Adds Total Deletes Committer          Total Edits
+---------- ------------- ---------          -----------
+     87.00          0.00 Alexander Freimuth        4.00
+Removed 1652 of 1862 files [216.2 MB of 269.7 MB (402.1 MB/s)                                                        ]
+18:28:52: Added 3 Instructor projects.
+18:28:52: Deleting DVDCentral-Instructor folder...
+18:28:56: Building ALF.DVDCentral.BL.Models.Test : Completed successfully in 3.8932102 seconds.
+18:29:00: Building ALF.DVDCentral.BL.Test : Completed successfully in 3.5083048 seconds.
+18:29:06: Building ALF.DVDCentral.DB : Completed successfully in 5.9018665 seconds.
+18:29:09: Building ALF.DVDCentral.PL.Test : Completed successfully in 3.5678584 seconds.
+18:29:20: Building ALF.DVDCentral.UI : Completed successfully in 10.5923975 seconds.
+18:29:24: Building FVTC.DVDCentral.BL.Models.Test : Completed successfully in 3.9382244 seconds.
+18:29:29: Building FVTC.DVDCentral.BL.Test : Completed successfully in 4.955455 seconds.
+18:29:34: Building FVTC.DVDCentral.PL.Test : Completed successfully in 4.7236475 seconds.
+18:29:34: Publishing Database (Database First) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+18:29:45: Test Project Detected: ALF.DVDCentral.BL.Models.Test
+18:29:54: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
+18:29:54: Test Project Detected: ALF.DVDCentral.BL.Test
+18:30:02: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 42 Failed: 0
+18:30:02: Test Project Detected: ALF.DVDCentral.PL.Test
+18:30:10: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 42 Failed: 0
+18:30:10: Test Project Detected: FVTC.DVDCentral.BL.Models.Test
+18:30:16: Unit test results for FVTC.DVDCentral.BL.Models.Test:     Passed: 5 Failed: 0
+18:30:16: Test Project Detected: FVTC.DVDCentral.BL.Test
+18:30:25: Unit test results for FVTC.DVDCentral.BL.Test:            Passed: 36 Failed: 0
+18:30:25: Test Project Detected: FVTC.DVDCentral.PL.Test
+18:30:33: Unit test results for FVTC.DVDCentral.PL.Test:            Passed: 49 Failed: 0
+**********************
+PowerShell transcript end
+End time: 20251026183033
+**********************
