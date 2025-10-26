@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ALF.DVDCentral.BL.Models\ALF.DVDCentral.BL.Models.csproj" />
+    <ProjectReference Include="..\ALF.DVDCentral.BL\ALF.DVDCentral.BL.csproj" />
   </ItemGroup>
 
   <ItemGroup>

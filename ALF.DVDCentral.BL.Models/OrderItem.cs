@@ -12,6 +12,6 @@ namespace ALF.DVDCentral.BL.Models
         public int OrderId { get; set; }
         public int Quantity { get; set; }
         public int MovieId { get; set; }
-        public decimal Cost { get; set; }
+        public double Cost { get; set; }
     }
 }
