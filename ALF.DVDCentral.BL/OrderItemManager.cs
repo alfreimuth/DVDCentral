@@ -104,22 +104,22 @@ namespace ALF.DVDCentral.BL
             }
         }
 
-        public static List<OrderItem> Load(int? id = null)
+        public static List<OrderItem> Load(int? id = null, int? OrderId = null)
         {
             try
             {
                 List<OrderItem> list = new List<OrderItem>();
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    (from e in dc.tblOrderItems
-                     where (e.Id == id || id == null)
+                    (from oi in dc.tblOrderItems 
+                     where (oi.Id == id || id == null) && (oi.OrderId == OrderId || OrderId == null)
                      select new
                      {
-                         e.Id,
-                         e.OrderId,
-                         e.Quantity,
-                         e.MovieId,
-                         e.Cost
+                         oi.Id,
+                         oi.OrderId,
+                         oi.Quantity,
+                         oi.MovieId,
+                         oi.Cost
                      }).ToList().ForEach(entity => list.Add(new OrderItem
                      {
                          Id = entity.Id,

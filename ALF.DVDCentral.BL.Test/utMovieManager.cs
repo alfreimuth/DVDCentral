@@ -52,5 +52,11 @@ namespace ALF.DVDCentral.BL.Test
             Movie entity = MovieManager.LoadById(1);
             Assert.AreEqual(1, entity.Id);
         }
+
+        [TestMethod]
+        public void LoadMovieByGenreTest()
+        {
+            Assert.AreEqual(2, MovieManager.Load(null, 1).Count);
+        }
     }
 }

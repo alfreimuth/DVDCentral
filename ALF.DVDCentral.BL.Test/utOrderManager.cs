@@ -1,5 +1,6 @@
 using ALF.DVDCentral.BL.Models;
 using ALF.DVDCentral.BL;
+using System.Diagnostics;
 
 namespace ALF.DVDCentral.BL.Test
 {
@@ -14,7 +15,16 @@ namespace ALF.DVDCentral.BL.Test
                 CustomerId = 1,
                 OrderDate = DateTime.Now,
                 ShipDate = DateTime.Now.AddDays(5),
-                UserId = 1
+                UserId = 1,
+                OrderItems = new List<OrderItem>()
+                {
+                    new OrderItem
+                    {
+                        MovieId = 1,
+                        Cost = 10.00,
+                        Quantity = 3
+                    }
+                }
             };
 
             int results = OrderManager.Insert(entity, true);
@@ -48,6 +58,48 @@ namespace ALF.DVDCentral.BL.Test
         {
             Order entity = OrderManager.LoadById(1);
             Assert.AreEqual(1, entity.Id);
+            Assert.IsTrue(entity.OrderItems.Count > 0);
+        }
+
+        [TestMethod]
+        public void InsertOrderOrderItemsTest()
+        {
+            Order order = new Order
+            {
+                CustomerId = 1,
+                OrderDate = DateTime.Now,
+                ShipDate = DateTime.Now.AddDays(7),
+                UserId = 1,
+                OrderItems = new List<OrderItem>()
+                {
+                    new OrderItem
+                    {
+                        //Id = 6,
+                        MovieId = 1,
+                        Cost = 10.00,
+                        Quantity = 3
+                    },
+                    new OrderItem
+                    {
+                        //Id = 7,
+                        MovieId = 2,
+                        Cost = 15.00,
+                        Quantity = 2
+                    }
+                }
+            };
+            int results = OrderManager.Insert(order, true);
+            Assert.AreEqual(order.OrderItems[1].OrderId, order.Id);
+            Assert.AreEqual(3, results);
+        }
+
+        [TestMethod]
+        public void LoadOrderByCustomerId()
+        {
+            List<Order> orders = OrderManager.Load();
+            int customerId = orders.FirstOrDefault()!.CustomerId;
+
+            Assert.AreEqual(1, OrderManager.Load(null, 1).FirstOrDefault()!.CustomerId, customerId);
         }
     }
 }

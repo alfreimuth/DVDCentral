@@ -49,5 +49,12 @@ namespace ALF.DVDCentral.BL.Test
             OrderItem entity = OrderItemManager.LoadById(1);
             Assert.AreEqual(1, entity.Id);
         }
+
+        [TestMethod]
+        public void LoadByOrderId()
+        {
+            List<OrderItem> items = OrderItemManager.Load(null,1);
+            Assert.AreEqual(2, items.Count);
+        }
     }
 }

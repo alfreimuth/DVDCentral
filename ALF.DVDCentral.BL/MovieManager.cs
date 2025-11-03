@@ -109,27 +109,29 @@ namespace ALF.DVDCentral.BL
             }
         }
 
-        public static List<Movie> Load(int? id = null)
+        public static List<Movie> Load(int? id = null, int? genreId = null)
         {
             try
             {
                 List<Movie> list = new List<Movie>();
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    (from e in dc.tblMovies
-                     where (e.Id == id || id == null)
+                    (from m in dc.tblMovies 
+                     join mg in dc.tblMovieGenres on m.Id equals mg.MovieId
+                     join g in dc.tblGenres on mg.GenreId equals g.Id
+                     where (m.Id == id || id == null) && (mg.GenreId == genreId || genreId == null)
                      select new
                      {
-                         e.Id,
-                         e.Description,
-                         e.Title,
-                         e.FormatId,
-                         e.DirectorId,
-                         e.RatingId,
-                         e.Cost,
-                         e.InStkQty,
-                         e.ImagePath
-                     }).ToList().ForEach(entity => list.Add(new Movie
+                         m.Id,
+                         m.Description,
+                         m.Title,
+                         m.FormatId,
+                         m.DirectorId,
+                         m.RatingId,
+                         m.Cost,
+                         m.InStkQty,
+                         m.ImagePath
+                     }).Distinct().ToList().ForEach(entity => list.Add(new Movie
                      {
                          Id = entity.Id,
                          Description = entity.Description,

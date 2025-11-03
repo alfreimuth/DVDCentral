@@ -31,12 +31,18 @@ namespace ALF.DVDCentral.BL
 
                     row.Id = dc.tblOrders.Any() ? dc.tblOrders.Max(e => e.Id) + 1 : 1;
 
+                    foreach(OrderItem orderItem in entity.OrderItems)
+                    {
+                        orderItem.OrderId = row.Id;
+                        results += OrderItemManager.Insert(orderItem, rollback);
+                    }
+
                     // This part was important. Backfill the Id
                     entity.Id = row.Id;
 
                     dc.tblOrders.Add(row);
 
-                    results = dc.SaveChanges();
+                    results += dc.SaveChanges();
                     if (rollback) transaction.Rollback();
                 }
                 return results;
@@ -102,29 +108,31 @@ namespace ALF.DVDCentral.BL
             }
         }
 
-        public static List<Order> Load(int? id = null)
+        public static List<Order> Load(int? id = null, int? CustomerId = null)
         {
             try
             {
                 List<Order> list = new List<Order>();
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    (from e in dc.tblOrders
-                     where (e.Id == id || id == null)
+                    (from o in dc.tblOrders
+                     //from oi in dc.tblOrderItems where o.Id == oi.OrderId
+                     where (o.Id == id || id == null) && (o.CustomerId == CustomerId || CustomerId == null)
                      select new
                      {
-                         e.Id,
-                         e.CustomerId,
-                         e.OrderDate,
-                         e.ShipDate,
-                         e.UserId
+                         o.Id,
+                         o.CustomerId,
+                         o.OrderDate,
+                         o.ShipDate,
+                         o.UserId
                      }).ToList().ForEach(entity => list.Add(new Order
                      {
                          Id = entity.Id,
                          CustomerId = entity.CustomerId,
                          OrderDate = entity.OrderDate,
                          ShipDate = entity.ShipDate,
-                         UserId = entity.UserId
+                         UserId = entity.UserId,
+                         OrderItems = OrderItemManager.Load(null,entity.Id)
                      }));
                 }
                 return list;
