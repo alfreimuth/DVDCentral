@@ -1,69 +1,46 @@
 **********************
 PowerShell transcript start
-Start time: 20251103202805
+Start time: 20251103203202
 **********************
-20:28:05: Closing Visual Studio
-20:28:10: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Checkpoint-05)
-Removed 2690 of 2726 files [397.7 MB of 437.5 MB (391.1 MB/s)                                            ]
+20:32:04: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Checkpoint-05)
+Removed 2404 of 2675 files [345.2 MB of 393.2 MB (523.4 MB/s)                                            ]
   Story: 117 - Checkpoint #5: User Interface - New
   Story: 90 - Checkpoint #5: User Interface Controllers - Closed
   Story: 96 - Checkpoint #5: User Interface Views - Closed
   Story: 102 - Checkpoint #5: Business Models - Closed
   Story: 104 - Checkpoint #5: Business Layer - Closed
   Story: 112 - Checkpoint #5: Business Layer Tests - Closed
-20:28:15: DVDCentral Project (DVDCentral\Checkpoint-05) : Stories: 6 Tasks: 26
-20:28:15: Commits between 10/20/2025 20:28:15 and 11/04/2025 20:28:15 : 3
+20:32:07: DVDCentral Project (DVDCentral\Checkpoint-05) : Stories: 6 Tasks: 26
+20:32:07: Commits between 10/20/2025 20:32:07 and 11/04/2025 20:32:07 : 4
 Total Adds Committer          Total Edits Total Deletes
 ---------- ---------          ----------- -------------
     117.00 Alexander Freimuth       13.00          0.00
+      1.00 Foote, Brian              0.00          0.00
       1.00 Foote, Brian D            0.00          0.00
-Removed 2690 of 2726 files [397.7 MB of 437.5 MB (391.1 MB/s)                                            ]
-20:28:23: Added 3 Instructor projects.
-20:28:23: Deleting DVDCentral-Instructor folder...
-20:28:28: Building ALF.DVDCentral.BL.Models.Test : Completed successfully in 3.7505909 seconds.
-20:28:31: Building ALF.DVDCentral.BL.Test : Completed successfully in 3.598469 seconds.
-20:28:37: Building ALF.DVDCentral.DB : Completed successfully in 5.3835833 seconds.
-20:28:40: Building ALF.DVDCentral.PL.Test : Completed successfully in 3.2859545 seconds.
-20:28:47: Building ALF.DVDCentral.UI : Completed successfully in 6.5416653 seconds.
-20:28:50: Building FVTC.DVDCentral.BL.Test : Completed successfully in 3.4704188 seconds.
-20:28:54: Building FVTC.DVDCentral.PL.Test : Completed successfully in 3.4657556 seconds.
-20:28:54: Publishing Database (Database First) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
-20:29:03: Test Project Detected: ALF.DVDCentral.BL.Models.Test
-20:29:10: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
-20:29:10: Test Project Detected: ALF.DVDCentral.BL.Test
-20:29:15: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 46 Failed: 0
-20:29:15: Test Project Detected: ALF.DVDCentral.PL.Test
-20:29:20: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 42 Failed: 0
-20:29:20: Test Project Detected: FVTC.DVDCentral.BL.Test
-20:29:27: Unit test results for FVTC.DVDCentral.BL.Test:            Passed: 37 Failed: 1
-Summary from Copilot: Summary:
-A unit test (ALF.DVDCentral.BL.Test.utMovieGenre.DeleteTest) failed with System.ArgumentNullException: "Value cannot be null. (Parameter 'entity')". The exception originated when InternalDbSet<T>.Remove was called from ALF.DVDCentral.BL.MovieGenreManager.Delete(Int32 m_id, Int32 g_id, Boolean rollback). In short, Remove was passed a null entity (likely the movie-genre link wasn't found), causing EF Core to throw.
-
-Key details:
-- Exception: System.ArgumentNullException — Parameter 'entity' is null
-- Failing test: ALF.DVDCentral.BL.Test.utMovieGenre.DeleteTest
-- Call stack (relevant frames):
-  - Microsoft.EntityFrameworkCore.Utilities.Check.NotNull[T]
-  - Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Remove(TEntity entity)
-  - ALF.DVDCentral.BL.MovieGenreManager.Delete(Int32 m_id, Int32 g_id, Boolean rollback)
-
-Likely cause:
-- Delete attempted to remove an entity that wasn't loaded/found (e.g., lookup returned null).
-
-Suggested fixes:
-- Check for null before calling Remove and handle not-found case (return false/throw a more descriptive error).
-- Ensure the test setup creates or retrieves the entity before calling Delete.
-20:29:34: No work item found with the title FVTC.DVDCentral.BL.Test : NotNull[T](T value, String parameterName)
-   at Microsoft : DeleteTest : Checkpoint-05.
-20:29:34: Creating Bug...FVTC.DVDCentral.BL.Test : NotNull[T](T value, String parameterName)
-   at Microsoft : DeleteTest : Checkpoint-05
-20:29:35: Adding attachment C:\Projects\10152125-2-2025fall\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.BL\MovieGenreManager.cs to Work Item ID: 305
-20:29:36: Attachment added successfully.
-20:29:36: Test Project Detected: FVTC.DVDCentral.PL.Test
-20:29:42: Unit test results for FVTC.DVDCentral.PL.Test:            Passed: 44 Failed: 0
-20:29:42: Test Project Detected: FVTC.DVDCentral.UI.Test
-20:29:45: Unit test results for FVTC.DVDCentral.UI.Test:            Passed: 10 Failed: 0
+Removed 2404 of 2675 files [345.2 MB of 393.2 MB (523.4 MB/s)                                            ]
+20:32:15: Added 3 Instructor projects.
+20:32:15: Deleting DVDCentral-Instructor folder...
+20:32:19: Building ALF.DVDCentral.BL.Models.Test : Completed successfully in 3.3679781 seconds.
+20:32:22: Building ALF.DVDCentral.BL.Test : Completed successfully in 3.3229772 seconds.
+20:32:28: Building ALF.DVDCentral.DB : Completed successfully in 5.2405769 seconds.
+20:32:31: Building ALF.DVDCentral.PL.Test : Completed successfully in 3.3140225 seconds.
+20:32:38: Building ALF.DVDCentral.UI : Completed successfully in 6.6368207 seconds.
+20:32:41: Building FVTC.DVDCentral.BL.Test : Completed successfully in 3.5750026 seconds.
+20:32:45: Building FVTC.DVDCentral.PL.Test : Completed successfully in 3.4814248 seconds.
+20:32:45: Publishing Database (Database First) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+20:32:48: Test Project Detected: ALF.DVDCentral.BL.Models.Test
+20:32:53: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
+20:32:53: Test Project Detected: ALF.DVDCentral.BL.Test
+20:32:58: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 46 Failed: 0
+20:32:58: Test Project Detected: ALF.DVDCentral.PL.Test
+20:33:03: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 42 Failed: 0
+20:33:03: Test Project Detected: FVTC.DVDCentral.BL.Test
+20:33:10: Unit test results for FVTC.DVDCentral.BL.Test:            Passed: 37 Failed: 0
+20:33:10: Test Project Detected: FVTC.DVDCentral.PL.Test
+20:33:15: Unit test results for FVTC.DVDCentral.PL.Test:            Passed: 44 Failed: 0
+20:33:15: Test Project Detected: FVTC.DVDCentral.UI.Test
+20:33:18: Unit test results for FVTC.DVDCentral.UI.Test:            Passed: 10 Failed: 0
 **********************
 PowerShell transcript end
-End time: 20251103202945
+End time: 20251103203318
 **********************
