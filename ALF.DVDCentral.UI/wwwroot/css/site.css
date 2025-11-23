@@ -13,7 +13,7 @@ html {
 }
 
 .bg-dark {
-    background: linear-gradient(69deg, rgba(2,0,36,1) 0%, rgb(0, 205, 219) 35%);
+    background: linear-gradient(69deg, rgb(255, 0, 0) 0%, rgb(255, 228, 81) 55%);
 }
 
 html {
@@ -28,7 +28,7 @@ body {
 .header {
     margin: 0px;
     padding: 0px;
-    background-color: rgba(0, 205, 219)
+    background-color: rgb(255, 106, 0)
 }
 
     .header h1, .header h2, .header h3, .header h4, .header h5 {

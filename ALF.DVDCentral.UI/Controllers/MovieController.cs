@@ -11,7 +11,16 @@ namespace ALF.DVDCentral.UI.Controllers
         public ActionResult Index()
         {
             ViewBag.Title = "List of Movies";
-            return View(MovieManager.Load());
+            return View("IndexCard", MovieManager.Load());
+        }
+
+        // GET: DeclarationController
+        public ActionResult Browse(int id)
+        {
+            var entity = GenreManager.LoadById(id);
+            ViewBag.Title = $"List of {entity.Description} Declarations";
+            return View(nameof(Index), MovieManager.Load(null, id));
+
         }
 
         // GET: MovieController/Details/5

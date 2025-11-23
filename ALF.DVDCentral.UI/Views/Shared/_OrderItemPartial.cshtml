@@ -1,0 +1,31 @@
+﻿@model ALF.DVDCentral.BL.Models.Order
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.OrderItems[0].MovieId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MovieId)
+                </td>
+                <td>
+                    @* @Html.ActionLink("Delete", "Delete", new { id = item.Id }) *@
+                        <a class="btn btn-sm btn-danger"
+                        asp-controller="Order"
+                        asp-action="DeleteOrderItem"
+                        asp-route-orderid="@Model.Id"
+                        asp-route-movieid="@item.Id">Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

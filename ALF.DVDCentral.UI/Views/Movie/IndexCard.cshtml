@@ -1,0 +1,43 @@
+﻿@model IEnumerable<ALF.DVDCentral.BL.Models.Movie>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<p class="m-2">
+    <a asp-action="Create">Create New</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-sm-3 ms-2">
+            <div class="card mb-3 border-dark">
+                <div class="card-header header">
+                    <h5>@Html.DisplayFor(modelItem => item.Title)</h5>
+                </div>
+                <div class="card-body">
+                        <div class="card-img" style="background-image: url('/images/@item.ImagePath');" onclick="on('/images/@item.ImagePath')">
+
+                    </div>
+                    <h5>@Html.DisplayFor(modelItem => item.DirectorId)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.FormatId)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.RatingId)</h5>
+                </div>
+                <div class="card-footer">
+                    @*<a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>*@
+                    <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    <a class="btn btn-sm btn-primary" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    @*  <a class="btn btn-sm btn-primary" asp-controller="ShoppingCart" 
+                    asp-action ="Add" 
+                    asp-route-id ="@item.Id">+</a> *@
+
+                     <input class="btn btn-sm btn-primary"
+                        type="button"
+                        onclick="AddToCart(@item.Id)" value="+"/>
+
+                 </div>
+             </div>
+         </div>
+    }    
+</div>
