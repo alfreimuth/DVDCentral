@@ -76,7 +76,6 @@
     <None Include="PostDeploy\DefaultData\Formats.sql" />
     <None Include="PostDeploy\DefaultData\OrderItems.sql" />
     <None Include="PostDeploy\DefaultData\Ratings.sql" />
-    <None Include="PostDeploy\DefaultData\Users.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="local.publish.xml" />

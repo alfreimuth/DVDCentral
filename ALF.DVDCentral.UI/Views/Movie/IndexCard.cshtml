@@ -28,13 +28,12 @@
                     @*<a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>*@
                     <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@item.Id">Details</a>
                     <a class="btn btn-sm btn-primary" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    @*  <a class="btn btn-sm btn-primary" asp-controller="ShoppingCart" 
-                    asp-action ="Add" 
-                    asp-route-id ="@item.Id">+</a> *@
-
-                     <input class="btn btn-sm btn-primary"
-                        type="button"
-                        onclick="AddToCart(@item.Id)" value="+"/>
+                    <a class="btn btn-sm btn-primary" asp-controller="ShoppingCart" 
+                                                      asp-action ="Add" 
+                                                      asp-route-id ="@item.Id">+</a>
+                    @* <input class="btn btn-sm btn-primary"
+                           type="button"
+                           onclick="AddToCart(@item.Id)" value="+"/> *@
 
                  </div>
              </div>

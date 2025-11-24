@@ -16,6 +16,5 @@ Post-Deployment Script Template
 :r .\DefaultData\Movies.sql
 :r .\DefaultData\MovieGenres.sql
 :r .\DefaultData\Ratings.sql
-:r .\DefaultData\Users.sql
 :r .\DefaultData\Orders.sql
 :r .\DefaultData\OrderItems.sql
