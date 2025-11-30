@@ -1,7 +1,7 @@
 ﻿using ALF.DVDCentral.BL.Models;
 using ALF.DVDCentral.UI.Extensions;
 
-namespace ALF.Declaration.UI.Models
+namespace ALF.DVDCentral.UI.Models
 {
     public static class Authenticate
     {

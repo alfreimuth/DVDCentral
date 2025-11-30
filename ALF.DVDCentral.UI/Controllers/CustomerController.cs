@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ALF.DVDCentral.UI.Controllers
 {
-    public class CustomerController : Controller
+    public class CustomerController : AuthenticateController
     {
         // GET: CustomerController
         public ActionResult Index()
@@ -22,10 +22,10 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: CustomerController/Create
-        public ActionResult Create()
+        public IActionResult Create()
         {
             ViewBag.Title = "Add Customer";
-            return View(new BL.Models.Customer());
+            return AuthenticateUser() ?? View(new BL.Models.Customer());
         }
 
         // POST: CustomerController/Create
@@ -46,10 +46,10 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: CustomerController/Edit/5
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
             ViewBag.Title = "Edit Customer";
-            return View(CustomerManager.LoadById(id));
+            return AuthenticateUser() ?? View(CustomerManager.LoadById(id));
         }
 
         // POST: CustomerController/Edit/5

@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.BL.Test", "A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.UI", "ALF.DVDCentral.UI\ALF.DVDCentral.UI.csproj", "{BBFF9C71-5C7B-4694-A4E8-B52BC82CF336}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.UI.Test", "ALF.DVDCentral.UI.Test\ALF.DVDCentral.UI.Test.csproj", "{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -61,6 +63,10 @@ Global
 		{BBFF9C71-5C7B-4694-A4E8-B52BC82CF336}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BBFF9C71-5C7B-4694-A4E8-B52BC82CF336}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BBFF9C71-5C7B-4694-A4E8-B52BC82CF336}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

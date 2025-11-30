@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ALF.DVDCentral.UI.Controllers
 {
-    public class DirectorController : Controller
+    public class DirectorController : AuthenticateController
     {
         // GET: DirectorController
         public ActionResult Index()
@@ -22,10 +22,10 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: DirectorController/Create
-        public ActionResult Create()
+        public IActionResult Create()
         {
             ViewBag.Title = "Add Director";
-            return View(new BL.Models.Director());
+            return AuthenticateUser() ?? View(new BL.Models.Director());
         }
 
         // POST: DirectorController/Create
@@ -46,10 +46,10 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: DirectorController/Edit/5
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
             ViewBag.Title = "Edit Director";
-            return View(DirectorManager.LoadById(id));
+            return AuthenticateUser() ?? View(DirectorManager.LoadById(id));
         }
 
         // POST: DirectorController/Edit/5

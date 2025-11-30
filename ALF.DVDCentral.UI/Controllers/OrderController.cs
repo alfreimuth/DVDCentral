@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ALF.DVDCentral.UI.Controllers
 {
-    public class OrderController : Controller
+    public class OrderController : AuthenticateController
     {
         // GET: OrderController
         public ActionResult Index()
@@ -23,11 +23,11 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: OrderController/Create
-        public ActionResult Create()
+        public IActionResult Create()
         {
             ViewBag.Title = "Add Order";
             OrderVM orderVM = new OrderVM();
-            return View(orderVM);
+            return AuthenticateUser() ?? View(orderVM);
         }
 
         // POST: OrderController/Create
@@ -48,11 +48,11 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: OrderController/Edit/5
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
             ViewBag.Title = "Edit Order";
             OrderVM orderVM = new OrderVM(id);
-            return View(orderVM);
+            return AuthenticateUser() ?? View(orderVM);
         }
 
         // POST: OrderController/Edit/5
@@ -73,10 +73,10 @@ namespace ALF.DVDCentral.UI.Controllers
         }
 
         // GET: OrderController/Delete/5
-        public ActionResult Delete(int id)
+        public IActionResult Delete(int id)
         {
             ViewBag.Title = "Delete a Order";
-            return View(OrderManager.LoadById(id));
+            return AuthenticateUser() ?? View(OrderManager.LoadById(id));
         }
 
         // POST: OrderController/Delete/5
