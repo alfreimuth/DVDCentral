@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Build" Version="18.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\ALF.DVDCentral.BL.Models\ALF.DVDCentral.BL.Models.csproj" />
     <ProjectReference Include="..\ALF.DVDCentral.BL\ALF.DVDCentral.BL.csproj" />
   </ItemGroup>

@@ -7,7 +7,16 @@ namespace ALF.DVDCentral.BL.Test
     public class utCustomerManager
     {
         [TestMethod]
-        public void InsertTest()
+        public void InsertTest1()
+        {
+            int id = 0;
+            int results = CustomerManager.Insert("Bobby", "Flay", 0, "123 Cook St", "Cooking", "FL", "78945", "7894561234", ref id, true);
+            Assert.AreEqual(6, id);
+            Assert.AreEqual(1, results);
+        }
+
+        [TestMethod]
+        public void InsertTest2()
         {
             Customer entity = new Customer
             {

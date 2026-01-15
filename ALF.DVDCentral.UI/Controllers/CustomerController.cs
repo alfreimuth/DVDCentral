@@ -1,6 +1,9 @@
 ﻿using ALF.DVDCentral.BL;
 using ALF.DVDCentral.BL.Models;
+using ALF.DVDCentral.UI.Extensions;
+using ALF.DVDCentral.UI.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ALF.DVDCentral.UI.Controllers
@@ -24,8 +27,11 @@ namespace ALF.DVDCentral.UI.Controllers
         // GET: CustomerController/Create
         public IActionResult Create()
         {
-            ViewBag.Title = "Add Customer";
-            return AuthenticateUser() ?? View(new BL.Models.Customer());
+            ViewBag.Title = "Create a Customer";
+            if (Authenticate.IsAuthenticated(HttpContext))
+                return View();
+            else
+                return RedirectToAction("Login", "User", new { returnUrl = UriHelper.GetDisplayUrl(HttpContext.Request) });
         }
 
         // POST: CustomerController/Create
@@ -35,6 +41,8 @@ namespace ALF.DVDCentral.UI.Controllers
         {
             try
             {
+                int userId = HttpContext.Session.GetObject<int>("userID");
+                entity.UserId = userId;
                 CustomerManager.Insert(entity, rollback);
                 return RedirectToAction(nameof(Index));
             }

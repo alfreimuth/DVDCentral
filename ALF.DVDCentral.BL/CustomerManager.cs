@@ -8,8 +8,66 @@ using System.Threading.Tasks;
 
 namespace ALF.DVDCentral.BL
 {
+    public class CreateFailureException : Exception
+    {
+        public CreateFailureException() : base("Please enter 2 letters for the state.")
+        {
+        }
+
+        public CreateFailureException(string message) : base(message)
+        {
+        }
+    }
+
     public static class CustomerManager
     {
+
+        public static int Insert(string firstName,
+                                 string lastName,
+                                 int userId,
+                                 string address,
+                                 string city,
+                                 string state,
+                                 string Zip,
+                                 string phone,
+                                 ref int id,
+                                 bool rollback = false)
+        {
+            try
+            {
+                if (state.Length == 2)
+                {
+                    Customer customer = new Customer()
+                    {
+                        FirstName = firstName,
+                        LastName = lastName,
+                        UserId = userId,
+                        Address = address,
+                        City = city,
+                        State = state,
+                        Zip = Zip,
+                        Phone = phone
+                    };
+
+                    int results = Insert(customer, rollback);
+
+                    // IMPORTANT - BACKFILL THE REFERENCE ID
+                    id = customer.Id;
+
+                    return results;
+                }
+                else
+                {
+                    throw new CreateFailureException();
+                }
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
         public static int Insert(Customer entity, bool rollback = false)
         {
             try
