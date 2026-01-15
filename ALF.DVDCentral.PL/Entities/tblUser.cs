@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ALF.DVDCentral.PL;
+namespace ALF.DVDCentral.PL.Entities;
 
 public partial class tblUser
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string FirstName { get; set; } = null!;
 

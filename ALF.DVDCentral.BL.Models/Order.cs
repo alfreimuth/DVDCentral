@@ -11,9 +11,9 @@ namespace ALF.DVDCentral.BL.Models
     public class Order
     {
         [DisplayName("Order #")]
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [DisplayName("Customer Id")]
-        public int CustomerId { get; set; }
+        public Guid CustomerId { get; set; }
         [DisplayName("Customer Name")]
         public string CustomerFullName { get; set; } = string.Empty;
         [DisplayName("Order Date")]
@@ -25,10 +25,10 @@ namespace ALF.DVDCentral.BL.Models
         [DisplayName("User Full Name")]
         public string UserFullName { get; set; } = string.Empty;
         [DisplayName("User Id")]
-        public int UserId { get; set; }
+        public Guid UserId { get; set; }
 
         [DisplayName("Order Items")]
-        public List<OrderItem> OrderItems { get; set; }
+        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
         [DisplayFormat(DataFormatString = "{0:C}")]
         public double Cost { get; set; }

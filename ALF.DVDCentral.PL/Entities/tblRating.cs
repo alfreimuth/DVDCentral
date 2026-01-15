@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ALF.DVDCentral.PL;
+namespace ALF.DVDCentral.PL.Entities;
 
-public partial class tblFormat
+public partial class tblRating
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string Description { get; set; } = null!;
 }
