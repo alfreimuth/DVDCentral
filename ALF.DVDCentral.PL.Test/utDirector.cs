@@ -3,8 +3,8 @@ namespace ALF.DVDCentral.PL.Test;
 [TestClass]
 public class utDirector
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction transaction;
+    protected DVDCentralEntities? dc;
+    protected IDbContextTransaction? transaction;
     [TestInitialize]
     public void Initialize()
     {

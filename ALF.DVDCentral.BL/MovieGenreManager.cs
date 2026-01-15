@@ -18,7 +18,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback)
                     {
                         transaction = dc.Database.BeginTransaction();
@@ -52,7 +52,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblMovieGenre row = dc.tblMovieGenres.FirstOrDefault(e => e.MovieId == m_id && e.GenreId == g_id)!;

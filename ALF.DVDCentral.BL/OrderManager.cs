@@ -8,6 +8,36 @@ namespace ALF.DVDCentral.BL
 {
     public static class OrderManager
     {
+        public static int Insert(int customerId,
+                                 DateTime orderDate,
+                                 DateTime shipDate,
+                                 int userId,
+                                 ref int id,
+                                 bool rollback = false)
+        {
+            try
+            {
+                Order order = new Order()
+                {
+                    CustomerId = customerId,
+                    OrderDate = orderDate,
+                    ShipDate = shipDate,
+                    UserId = userId
+                };
+
+                int results = Insert(order, rollback);
+
+                // IMPORTANT - BACKFILL THE REFERENCE ID
+                id = order.Id;
+
+                return results;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
         public static int Insert(Order entity, bool rollback = false)
         {
             try
@@ -16,7 +46,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback)
                     {
                         transaction = dc.Database.BeginTransaction();
@@ -61,7 +91,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblOrder row = dc.tblOrders.FirstOrDefault(e => e.Id == entity.Id)!;
@@ -90,7 +120,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblOrder row = dc.tblOrders.FirstOrDefault(e => e.Id == id)!;

@@ -16,7 +16,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback)
                     {
                         transaction = dc.Database.BeginTransaction();
@@ -58,7 +58,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblMovie row = dc.tblMovies.FirstOrDefault(e => e.Id == entity.Id)!;
@@ -91,7 +91,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblMovie row = dc.tblMovies.FirstOrDefault(e => e.Id == id)!;
@@ -139,7 +139,7 @@ namespace ALF.DVDCentral.BL
                          FormatId = entity.FormatId,
                          DirectorId = entity.DirectorId,
                          RatingId = entity.RatingId,
-                         Cost = entity.Cost,
+                         Cost = (float)entity.Cost,
                          InStkQty = entity.InStkQty,
                          ImagePath = entity.ImagePath
                      }));

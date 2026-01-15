@@ -3,8 +3,8 @@ namespace ALF.DVDCentral.PL.Test;
 [TestClass]
 public class utCustomer
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction transaction;
+    protected DVDCentralEntities? dc;
+    protected IDbContextTransaction? transaction;
     [TestInitialize]
     public void Initialize()
     {
@@ -15,8 +15,8 @@ public class utCustomer
     [TestCleanup]
     public void Cleanup()
     {
-        transaction.Rollback();
-        transaction.Dispose();
+        transaction?.Rollback();
+        transaction?.Dispose();
         transaction = null;
     }
 
@@ -25,15 +25,15 @@ public class utCustomer
     {
         int expected = 5;
 
-        var entities = dc.tblCustomers;
+        var entities = dc?.tblCustomers;
 
-        Assert.AreEqual(expected, entities.Count());
+        Assert.AreEqual(expected, entities?.Count());
     }
 
     [TestMethod]
     public void LoadIdTest()
     {
-        tblCustomer entity = dc.tblCustomers.Where(p => p.Id == 2).FirstOrDefault()!;
+        tblCustomer entity = dc?.tblCustomers.Where(p => p.Id == 2).FirstOrDefault()!;
         Assert.IsNotNull(entity);
     }
 

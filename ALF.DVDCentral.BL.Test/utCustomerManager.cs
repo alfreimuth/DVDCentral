@@ -1,11 +1,17 @@
 using ALF.DVDCentral.BL.Models;
 using ALF.DVDCentral.BL;
+using ALF.DVDCentral.PL;
+using Microsoft.EntityFrameworkCore.Storage;
+
+[assembly: DoNotParallelize]
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
     public class utCustomerManager
     {
+        public required DVDCentralEntities dc;
+        protected IDbContextTransaction? transaction;
         [TestMethod]
         public void InsertTest1()
         {
@@ -31,7 +37,7 @@ namespace ALF.DVDCentral.BL.Test
             };
 
             int results = CustomerManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Assert.IsGreaterThan(results, 0);
         }
 
         [TestMethod]
@@ -53,7 +59,7 @@ namespace ALF.DVDCentral.BL.Test
         [TestMethod]
         public void LoadTest()
         {
-            Assert.AreEqual(5, CustomerManager.Load().Count);
+            Assert.HasCount(5, CustomerManager.Load());
         }
 
         [TestMethod]

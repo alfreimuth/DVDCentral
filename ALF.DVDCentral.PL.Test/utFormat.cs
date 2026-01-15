@@ -3,8 +3,8 @@ namespace ALF.DVDCentral.PL.Test;
 [TestClass]
 public class utFormat
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction transaction;
+    protected DVDCentralEntities? dc;
+    protected IDbContextTransaction? transaction;
     [TestInitialize]
     public void Initialize()
     {
@@ -15,8 +15,8 @@ public class utFormat
     [TestCleanup]
     public void Cleanup()
     {
-        transaction.Rollback();
-        transaction.Dispose();
+        transaction?.Rollback();
+        transaction?.Dispose();
         transaction = null;
     }
 

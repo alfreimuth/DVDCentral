@@ -14,7 +14,7 @@ namespace ALF.DVDCentral.BL.Test
                 OrderId = 1,
                 Quantity = 2,
                 MovieId = 1,
-                Cost = 12.99
+                Cost = (float)12.99
             };
 
             int results = OrderItemManager.Insert(entity, true);

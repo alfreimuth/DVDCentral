@@ -10,6 +10,36 @@ namespace ALF.DVDCentral.BL
 {
     public static class OrderItemManager
     {
+        public static int Insert(int orderId,
+                                 int quantity,
+                                 int movieId,
+                                 float cost,
+                                 ref int id,
+                                 bool rollback = false)
+        {
+            try
+            {
+                OrderItem orderItem = new OrderItem()
+                {
+                    OrderId = orderId,
+                    Quantity = quantity,
+                    MovieId = movieId,
+                    Cost = cost
+                };
+
+                int results = Insert(orderItem, rollback);
+
+                // IMPORTANT - BACKFILL THE REFERENCE ID
+                id = orderItem.Id;
+
+                return results;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
         public static int Insert(OrderItem entity, bool rollback = false)
         {
             try
@@ -18,7 +48,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback)
                     {
                         transaction = dc.Database.BeginTransaction();
@@ -57,7 +87,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblOrderItem row = dc.tblOrderItems.FirstOrDefault(e => e.Id == entity.Id)!;
@@ -86,7 +116,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     tblOrderItem row = dc.tblOrderItems.FirstOrDefault(e => e.Id == id)!;
@@ -126,7 +156,7 @@ namespace ALF.DVDCentral.BL
                          OrderId = entity.OrderId,
                          Quantity = entity.Quantity,
                          MovieId = entity.MovieId,
-                         Cost = entity.Cost
+                         Cost = (float)entity.Cost
                      }));
                 }
                 return list;

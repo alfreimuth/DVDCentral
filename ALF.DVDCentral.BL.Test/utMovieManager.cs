@@ -15,7 +15,7 @@ namespace ALF.DVDCentral.BL.Test
                 DirectorId = 1,
                 RatingId = 1,
                 FormatId = 1,
-                Cost = 19.99,
+                Cost = (float)19.99,
                 InStkQty = 10,
                 ImagePath = "testmovie.jpg"
             };

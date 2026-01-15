@@ -4,7 +4,7 @@ namespace ALF.DVDCentral.PL.Test;
 public class utMovieGenre
 {
     protected DVDCentralEntities dc;
-    protected IDbContextTransaction transaction;
+    protected IDbContextTransaction? transaction;
     [TestInitialize]
     public void Initialize()
     {

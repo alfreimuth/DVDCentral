@@ -62,9 +62,8 @@ namespace ALF.DVDCentral.BL
                     throw new LoginFailureException("UserId was not set.");
                 }
             }
-            catch (Exception ex)
+            catch
             {
-
                 throw;
             }
         }
@@ -104,7 +103,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     // Make a new row
@@ -142,7 +141,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     // Fetch the row to update
@@ -173,7 +172,7 @@ namespace ALF.DVDCentral.BL
 
                 using (DVDCentralEntities dc = new DVDCentralEntities())
                 {
-                    IDbContextTransaction transaction = null;
+                    IDbContextTransaction transaction = null!;
                     if (rollback) transaction = dc.Database.BeginTransaction();
 
                     // Fetch the row to 
@@ -256,7 +255,7 @@ namespace ALF.DVDCentral.BL
         {
         }
 
-        protected LoginFailureException(SerializationInfo info, StreamingContext context) : base(info, context)
+        protected LoginFailureException(SerializationInfo info, StreamingContext context) //: base(info, context)
         {
         }
     }

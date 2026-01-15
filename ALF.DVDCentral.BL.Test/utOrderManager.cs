@@ -21,7 +21,7 @@ namespace ALF.DVDCentral.BL.Test
                     new OrderItem
                     {
                         MovieId = 1,
-                        Cost = 10.00,
+                        Cost = (float)10.00,
                         Quantity = 3
                     }
                 }
@@ -76,14 +76,14 @@ namespace ALF.DVDCentral.BL.Test
                     {
                         //Id = 6,
                         MovieId = 1,
-                        Cost = 10.00,
+                        Cost = (float)10.00,
                         Quantity = 3
                     },
                     new OrderItem
                     {
                         //Id = 7,
                         MovieId = 2,
-                        Cost = 15.00,
+                        Cost = (float)15.00,
                         Quantity = 2
                     }
                 }
