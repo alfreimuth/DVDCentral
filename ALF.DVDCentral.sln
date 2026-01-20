@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.BL.Models", "ALF.DVDCentral.BL.Models\ALF.DVDCentral.BL.Models.csproj", "{92AE3F18-882F-4B4F-B596-62EFAD3FF5BB}"
 EndProject
@@ -24,6 +24,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.UI.Test", "ALF.DVDCentral.UI.Test\ALF.DVDCentral.UI.Test.csproj", "{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.API", "ALF.DVDCentral.API\ALF.DVDCentral.API.csproj", "{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.MigrationHandler", "ALF.DVDCentral.MigrationHandler\ALF.DVDCentral.MigrationHandler.csproj", "{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -73,6 +75,10 @@ Global
 		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

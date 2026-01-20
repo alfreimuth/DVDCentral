@@ -1,5 +1,6 @@
 ﻿using ALF.DVDCentral.PL.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace ALF.DVDCentral.PL.Data
 {
@@ -43,6 +44,7 @@ namespace ALF.DVDCentral.PL.Data
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
+            optionsBuilder.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
         }
 
         public DVDCentralEntities()

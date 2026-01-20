@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace ALF.DVDCentral.PL.Entities;
+﻿namespace ALF.DVDCentral.PL.Entities;
 
 public partial class tblCustomer
 {
@@ -22,4 +19,6 @@ public partial class tblCustomer
     public string Zip { get; set; } = null!;
 
     public string Phone { get; set; } = null!;
+    public virtual ICollection<tblOrder> Orders { get; set; }
+    public virtual tblUser User { get; set; }
 }

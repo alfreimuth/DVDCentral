@@ -1,0 +1,6 @@
+@ALF.DVDCentral.MigrationHandler_HostAddress = http://localhost:5087
+
+GET {{ALF.DVDCentral.MigrationHandler_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
