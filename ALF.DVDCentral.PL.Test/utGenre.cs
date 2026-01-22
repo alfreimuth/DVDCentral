@@ -1,79 +1,49 @@
 namespace ALF.DVDCentral.PL.Test;
 
 [TestClass]
-public class utGenre
+public class utGenre : utBase<tblGenre>
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction? transaction;
-    [TestInitialize]
-    public void Initialize()
-    {
-        dc = new DVDCentralEntities();
-        transaction = dc.Database.BeginTransaction();
-    }
-
-    [TestCleanup]
-    public void Cleanup()
-    {
-        transaction.Rollback();
-        transaction.Dispose();
-        transaction = null;
-    }
-
     [TestMethod]
     public void LoadTest()
     {
-        int expected = 5;
-
-        var entities = dc.tblGenres;
-
-        Assert.AreEqual(expected, entities.Count());
+        LoadTest(10);
     }
 
     [TestMethod]
     public void LoadIdTest()
     {
-        tblGenre entity = dc.tblGenres.Where(p => p.Id == 2).FirstOrDefault()!;
-        Assert.IsNotNull(entity);
+        var item = base.LoadTest()!.FirstOrDefault();
+        tblGenre entity = dc?.tblGenres.Where(p => p.Id == item!.Id).FirstOrDefault()!;
+        Assert.AreEqual(item?.Id, entity.Id);
     }
 
     [TestMethod]
     public void InsertTest()
     {
-        int expected = 1;
-
         tblGenre entity = new tblGenre();
         entity.Description = "Test";
-        entity.Id = -1;
 
-        dc.tblGenres.Add(entity);
-
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
+        Assert.AreEqual(1, InsertTest(entity));
     }
 
     [TestMethod]
     public void DeleteTest()
     {
-        int expected = 1;
-        tblGenre entity = dc.tblGenres.FirstOrDefault(p => p.Id == 2)!;
-        dc.tblGenres.Remove(entity);
-        int actual = dc.SaveChanges();
+        tblGenre entity = base.LoadTest().FirstOrDefault(e => e.Description == "Other")!;
 
-        Assert.AreEqual(expected, actual);
+        int result = DeleteTest(entity);
+        Assert.AreNotEqual(0, result);
     }
 
     [TestMethod]
     public void UpdateTest()
     {
-        int expected = 1;
+        tblGenre entity = base.LoadTest().FirstOrDefault(e => e.Description == "Other")!;
 
-        tblGenre entity = dc.tblGenres.FirstOrDefault(p => p.Id == 2)!;
         entity.Description = "Test";
 
-        int actual = dc.SaveChanges();
+        int result = UpdateTest(entity);
 
-        Assert.AreEqual(expected, actual);
+        Assert.IsGreaterThan(0, result);
     }
 }

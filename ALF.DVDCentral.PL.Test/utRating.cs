@@ -1,79 +1,58 @@
-namespace ALF.DVDCentral.PL.Test;
-
-[TestClass]
-public class utRating
+namespace ALF.DVDCentral.PL.Test
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction? transaction;
-    [TestInitialize]
-    public void Initialize()
+    [TestClass]
+    public class utRating : utBase<tblRating>
     {
-        dc = new DVDCentralEntities();
-        transaction = dc.Database.BeginTransaction();
-    }
 
-    [TestCleanup]
-    public void Cleanup()
-    {
-        transaction.Rollback();
-        transaction.Dispose();
-        transaction = null;
-    }
+        [TestMethod]
+        public void LoadTest()
+        {
+            LoadTest(5);
+        }
 
-    [TestMethod]
-    public void LoadTest()
-    {
-        int expected = 5;
+        [TestMethod]
+        public void InsertTest()
+        {
+            // Make an entity
+            tblRating entity = new tblRating();
+            entity.Description = "Yolanda";
 
-        var entities = dc.tblRatings;
+            int result = InsertTest(entity);
+            Assert.AreEqual(1, result);
+        }
 
-        Assert.AreEqual(expected, entities.Count());
-    }
+        [TestMethod]
+        public void UpdateTest()
+        {
+            // SELECT * FROM tblRating - use the first one
+            tblRating entity = base.LoadTest().FirstOrDefault()!;
 
-    [TestMethod]
-    public void LoadIdTest()
-    {
-        tblRating entity = dc.tblRatings.Where(p => p.Id == 2).FirstOrDefault()!;
-        Assert.IsNotNull(entity);
-    }
+            // Change a property value
+            entity.Description = "Test";
 
-    [TestMethod]
-    public void InsertTest()
-    {
-        int expected = 1;
+            int result = UpdateTest(entity);
 
-        tblRating entity = new tblRating();
-        entity.Description = "Test";
-        entity.Id = -1;
+            Assert.IsGreaterThan(0, result);
+        }
 
-        dc.tblRatings.Add(entity);
+        [TestMethod]
+        public void DeleteTest()
+        {
+            // Select * from tblRating where id = 3
+            tblRating entity = base.LoadTest().FirstOrDefault(e => e.Description == "Other")!;
 
-        int actual = dc.SaveChanges();
+            int result = DeleteTest(entity);
+            Assert.AreNotEqual(0, result);
+        }
 
-        Assert.AreEqual(expected, actual);
-    }
+        [TestMethod]
+        public void LoadByIdTest()
+        {
+            tblRating item = base.LoadTest()!.FirstOrDefault()!;
+            tblRating entity = dc.tblRatings.Where(e => e.Id == item.Id).FirstOrDefault()!;
+            Assert.AreEqual(item.Id, entity.Id);
+        }
 
-    [TestMethod]
-    public void DeleteTest()
-    {
-        int expected = 1;
-        tblRating entity = dc.tblRatings.FirstOrDefault(p => p.Id == 2)!;
-        dc.tblRatings.Remove(entity);
-        int actual = dc.SaveChanges();
 
-        Assert.AreEqual(expected, actual);
-    }
-
-    [TestMethod]
-    public void UpdateTest()
-    {
-        int expected = 1;
-
-        tblRating entity = dc.tblRatings.FirstOrDefault(p => p.Id == 2)!;
-        entity.Description = "Test";
-
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
     }
 }

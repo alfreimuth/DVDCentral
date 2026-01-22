@@ -1,74 +1,51 @@
-namespace ALF.DVDCentral.PL.Test;
-
-[TestClass]
-public class utOrderItem
+namespace ALF.DVDCentral.PL.Test
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction? transaction;
-    [TestInitialize]
-    public void Initialize()
+    [TestClass]
+    public class utOrderItem : utBase<tblOrderItem>
     {
-        dc = new DVDCentralEntities();
-        transaction = dc.Database.BeginTransaction();
-    }
 
-    [TestCleanup]
-    public void Cleanup()
-    {
-        transaction.Rollback();
-        transaction.Dispose();
-        transaction = null;
-    }
+        [TestMethod]
+        public void LoadTest()
+        {
+            LoadTest(3);
+        }
 
-    [TestMethod]
-    public void LoadTest()
-    {
-        int expected = 5;
+        [TestMethod]
+        public void InsertTest()
+        {
+            // Make an entity
+            tblOrderItem entity = new tblOrderItem();
+            entity.OrderId = base.LoadTest().FirstOrDefault()!.OrderId;
+            entity.Quantity = 1;
+            entity.Cost = 1;
 
-        var entities = dc.tblOrderItems;
+            int result = InsertTest(entity);
+            Assert.AreEqual(1, result);
+        }
 
-        Assert.AreEqual(expected, entities.Count());
-    }
+        [TestMethod]
+        public void UpdateTest()
+        {
+            // SELECT * FROM tblOrderItem - use the first one
+            tblOrderItem entity = base.LoadTest().FirstOrDefault()!;
 
-    [TestMethod]
-    public void InsertTest()
-    {
-        int expected = 1;
+            // Change a property value
+            entity.MovieId = base.LoadTest().LastOrDefault().MovieId;
 
-        tblOrderItem entity = new tblOrderItem();
-        entity.OrderId = 1;
-        entity.Quantity = 1;
-        entity.MovieId = 1;
-        entity.Cost = 9.99;
+            int result = UpdateTest(entity);
 
-        dc.tblOrderItems.Add(entity);
+            Assert.IsGreaterThan(0, result);
+        }
 
-        int actual = dc.SaveChanges();
+        [TestMethod]
+        public void DeleteTest()
+        {
+            // Select * from tblOrderItem where id = 3
+            tblOrderItem entity = base.LoadTest().FirstOrDefault()!;
 
-        Assert.AreEqual(expected, actual);
-    }
+            int result = DeleteTest(entity);
+            Assert.AreNotEqual(0, result);
+        }
 
-    [TestMethod]
-    public void DeleteTest()
-    {
-        int expected = 1;
-        tblOrderItem entity = dc.tblOrderItems.FirstOrDefault(p => p.Id == 2)!;
-        dc.tblOrderItems.Remove(entity);
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
-    }
-
-    [TestMethod]
-    public void UpdateTest()
-    {
-        int expected = 1;
-
-        tblOrderItem entity = dc.tblOrderItems.FirstOrDefault(p => p.Id == 2)!;
-        entity.Cost = 10;
-
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
     }
 }

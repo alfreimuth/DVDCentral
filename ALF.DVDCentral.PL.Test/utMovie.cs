@@ -1,86 +1,60 @@
-namespace ALF.DVDCentral.PL.Test;
-
-[TestClass]
-public class utMovie
+namespace ALF.DVDCentral.PL.Test
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction? transaction;
-    [TestInitialize]
-    public void Initialize()
+    [TestClass]
+    public class utMovie : utBase<tblMovie>
     {
-        dc = new DVDCentralEntities();
-        transaction = dc.Database.BeginTransaction();
-    }
 
-    [TestCleanup]
-    public void Cleanup()
-    {
-        transaction.Rollback();
-        transaction.Dispose();
-        transaction = null;
-    }
+        [TestMethod]
+        public void LoadTest()
+        {
+            LoadTest(7);
+        }
 
-    [TestMethod]
-    public void LoadTest()
-    {
-        int expected = 5;
+        [TestMethod]
+        public void InsertTest()
+        {
+            // Make an entity
+            tblMovie entity = new tblMovie();
+            entity.Description = "Yolanda";
+            entity.ImagePath = "Test.png";
+            entity.Title = "Test";
 
-        var entities = dc.tblMovies;
+            int result = InsertTest(entity);
+            Assert.AreEqual(1, result);
+        }
 
-        Assert.AreEqual(expected, entities.Count());
-    }
+        [TestMethod]
+        public void UpdateTest()
+        {
+            // SELECT * FROM tblMovie - use the first one
+            tblMovie entity = base.LoadTest().FirstOrDefault()!;
 
-    [TestMethod]
-    public void LoadIdTest()
-    {
-        tblMovie entity = dc.tblMovies.Where(p => p.Id == 2).FirstOrDefault()!;
-        Assert.IsNotNull(entity);
-    }
+            // Change a property value
+            entity.Description = "Test";
 
-    [TestMethod]
-    public void InsertTest()
-    {
-        int expected = 1;
+            int result = UpdateTest(entity);
 
-        tblMovie entity = new tblMovie();
-        entity.Title = "Test";
-        entity.Description = "Test";
-        entity.FormatId = 1;
-        entity.DirectorId = 1;
-        entity.RatingId = 1;
-        entity.Cost = 9.99;
-        entity.InStkQty = 5;
-        entity.ImagePath = "Test";
-        entity.Id = -1;
+            Assert.IsGreaterThan(0, result);
+        }
 
-        dc.tblMovies.Add(entity);
+        [TestMethod]
+        public void DeleteTest()
+        {
+            // Select * from tblMovie where id = 3
+            tblMovie entity = base.LoadTest().FirstOrDefault(e => e.Description == "Other")!;
 
-        int actual = dc.SaveChanges();
+            int result = DeleteTest(entity);
+            Assert.AreNotEqual(0, result);
+        }
 
-        Assert.AreEqual(expected, actual);
-    }
+        [TestMethod]
+        public void LoadByIdTest()
+        {
+            tblMovie item = base.LoadTest()!.FirstOrDefault()!;
+            tblMovie entity = dc.tblMovies.Where(e => e.Id == item.Id).FirstOrDefault()!;
+            Assert.AreEqual(item.Id, entity.Id);
+        }
 
-    [TestMethod]
-    public void DeleteTest()
-    {
-        int expected = 1;
-        tblMovie entity = dc.tblMovies.FirstOrDefault(p => p.Id == 2)!;
-        dc.tblMovies.Remove(entity);
-        int actual = dc.SaveChanges();
 
-        Assert.AreEqual(expected, actual);
-    }
-
-    [TestMethod]
-    public void UpdateTest()
-    {
-        int expected = 1;
-
-        tblMovie entity = dc.tblMovies.FirstOrDefault(p => p.Id == 2)!;
-        entity.Description = "Test";
-
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
     }
 }

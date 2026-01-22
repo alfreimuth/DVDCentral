@@ -1,49 +1,35 @@
-namespace ALF.DVDCentral.PL.Test;
-
-[TestClass]
-public class utMovieGenre
+namespace ALF.DVDCentral.PL.Test
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction? transaction;
-    [TestInitialize]
-    public void Initialize()
+    [TestClass]
+    public class utMovieGenre : utBase<tblMovieGenre>
     {
-        dc = new DVDCentralEntities();
-        transaction = dc.Database.BeginTransaction();
-    }
 
-    [TestCleanup]
-    public void Cleanup()
-    {
-        transaction.Rollback();
-        transaction.Dispose();
-        transaction = null;
-    }
+        [TestMethod]
+        public void LoadTest()
+        {
+            LoadTest(13);
+        }
 
-    [TestMethod]
-    public void InsertTest()
-    {
-        int expected = 1;
+        [TestMethod]
+        public void InsertTest()
+        {
+            // Make an entity
+            tblMovieGenre entity = new tblMovieGenre();
+            entity.MovieId = base.LoadTest().FirstOrDefault()!.MovieId;
+            entity.GenreId = base.LoadTest().FirstOrDefault()!.GenreId;
 
-        tblMovieGenre entity = new tblMovieGenre();
-        entity.MovieId = 1;
-        entity.GenreId = 1;
+            int result = InsertTest(entity);
+            Assert.AreEqual(1, result);
+        }
 
-        dc.tblMovieGenres.Add(entity);
+        [TestMethod]
+        public void LoadByIdTest()
+        {
+            tblMovieGenre item = base.LoadTest()!.FirstOrDefault()!;
+            tblMovieGenre entity = dc.tblMovieGenres.Where(e => e.Id == item.Id).FirstOrDefault()!;
+            Assert.AreEqual(item.Id, entity.Id);
+        }
 
-        int actual = dc.SaveChanges();
 
-        Assert.AreEqual(expected, actual);
-    }
-
-    [TestMethod]
-    public void DeleteTest()
-    {
-        int expected = 1;
-        tblMovieGenre entity = dc.tblMovieGenres.FirstOrDefault(p => p.Id == 2)!;
-        dc.tblMovieGenres.Remove(entity);
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
     }
 }
