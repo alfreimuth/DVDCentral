@@ -18,6 +18,9 @@ namespace ALF.DVDCentral.PL.Test
             entity.Description = "Yolanda";
             entity.ImagePath = "Test.png";
             entity.Title = "Test";
+            entity.FormatId = base.LoadTest().FirstOrDefault()!.FormatId;
+            entity.DirectorId = base.LoadTest().FirstOrDefault()!.DirectorId;
+            entity.RatingId = base.LoadTest().FirstOrDefault()!.RatingId;
 
             int result = InsertTest(entity);
             Assert.AreEqual(1, result);

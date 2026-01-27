@@ -18,6 +18,7 @@ namespace ALF.DVDCentral.PL.Test
             entity.OrderId = base.LoadTest().FirstOrDefault()!.OrderId;
             entity.Quantity = 1;
             entity.Cost = 1;
+            entity.MovieId = base.LoadTest().FirstOrDefault()!.MovieId;
 
             int result = InsertTest(entity);
             Assert.AreEqual(1, result);
