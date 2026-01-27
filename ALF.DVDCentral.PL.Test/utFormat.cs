@@ -4,7 +4,7 @@ namespace ALF.DVDCentral.PL.Test;
 public class utFormat : utBase<tblFormat>
 {
     [TestMethod]
-    public void LoadTest()
+    public void LoadFormatsTest()
     {
         LoadTest(4);
     }

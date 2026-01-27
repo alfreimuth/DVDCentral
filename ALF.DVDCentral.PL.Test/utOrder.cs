@@ -4,7 +4,7 @@ namespace ALF.DVDCentral.PL.Test;
 public class utOrder : utBase<tblOrder>
 {
     [TestMethod]
-    public void LoadTest()
+    public void LoadOrdersTest()
     {
         LoadTest(3);
     }

@@ -1,6 +1,6 @@
 ﻿namespace ALF.DVDCentral.PL.Entities;
 
-public partial class tblUser
+public partial class tblUser : IEntity
 {
     public Guid Id { get; set; }
 

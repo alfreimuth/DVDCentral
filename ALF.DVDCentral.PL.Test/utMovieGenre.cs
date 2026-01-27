@@ -5,7 +5,7 @@ namespace ALF.DVDCentral.PL.Test
     {
 
         [TestMethod]
-        public void LoadTest()
+        public void LoadMovieGenresTest()
         {
             LoadTest(13);
         }

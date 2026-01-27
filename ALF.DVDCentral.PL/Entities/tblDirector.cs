@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace ALF.DVDCentral.PL.Entities;
 
-public partial class tblDirector
+public partial class tblDirector : IEntity
 {
     public Guid Id { get; set; }
 

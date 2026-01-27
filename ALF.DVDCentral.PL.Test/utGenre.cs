@@ -4,7 +4,7 @@ namespace ALF.DVDCentral.PL.Test;
 public class utGenre : utBase<tblGenre>
 {
     [TestMethod]
-    public void LoadTest()
+    public void LoadGenresTest()
     {
         LoadTest(10);
     }

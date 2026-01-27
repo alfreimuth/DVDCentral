@@ -6,7 +6,7 @@ public class utCustomer : utBase<tblCustomer>
 {
 
     [TestMethod]
-    public void LoadTest()
+    public void LoadCustomersTest()
     {
         LoadTest(4);
     }

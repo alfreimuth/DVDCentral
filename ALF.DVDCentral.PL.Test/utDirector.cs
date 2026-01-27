@@ -5,7 +5,7 @@ public class utDirector : utBase<tblDirector>
 {
 
     [TestMethod]
-    public void LoadTest()
+    public void LoadDirectorsTest()
     {
         LoadTest(6);
     }
