@@ -19,6 +19,6 @@ public partial class tblCustomer : IEntity
     public string Zip { get; set; } = null!;
 
     public string Phone { get; set; } = null!;
-    public virtual ICollection<tblOrder> Orders { get; set; }
-    public virtual tblUser User { get; set; }
+    public virtual ICollection<tblOrder>? Orders { get; set; }
+    public virtual tblUser? User { get; set; }
 }

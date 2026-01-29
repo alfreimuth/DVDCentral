@@ -10,6 +10,6 @@ public partial class tblMovieGenre : IEntity
     public Guid MovieId { get; set; }
 
     public Guid GenreId { get; set; }
-    public virtual tblGenre Genre { get; set; }
-    public virtual tblMovie Movie { get; set; }
+    public virtual tblGenre? Genre { get; set; }
+    public virtual tblMovie? Movie { get; set; }
 }

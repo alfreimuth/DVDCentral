@@ -14,7 +14,7 @@ public partial class tblOrder : IEntity
     public DateTime ShipDate { get; set; }
 
     public Guid UserId { get; set; }
-    public virtual ICollection<tblOrderItem> OrderItems { get; set; }
-    public virtual tblCustomer Customer { get; set; }
-    public virtual tblUser User { get; set; }
+    public virtual ICollection<tblOrderItem>? OrderItems { get; set; }
+    public virtual tblCustomer? Customer { get; set; }
+    public virtual tblUser? User { get; set; }
 }

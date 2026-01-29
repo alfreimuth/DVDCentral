@@ -11,5 +11,5 @@ public partial class tblUser : IEntity
     public string UserId { get; set; } = null!;
 
     public string Password { get; set; } = null!;
-    public virtual ICollection<tblCustomer> Customers { get; set; }
+    public virtual ICollection<tblCustomer>? Customers { get; set; }
 }

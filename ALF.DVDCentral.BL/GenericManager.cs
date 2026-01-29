@@ -8,8 +8,8 @@
         public V Map<U, V>(U objFrom)
         {
             V objTo = (V)Activator.CreateInstance(typeof(V));
-            var ToProperties = objTo.GetType().GetProperties();
-            var FromProperties = objFrom.GetType().GetProperties();
+            var ToProperties = objTo!.GetType().GetProperties();
+            var FromProperties = objFrom!.GetType().GetProperties();
 
             ToProperties
                 .ToList()

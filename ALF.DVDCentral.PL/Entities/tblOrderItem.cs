@@ -14,6 +14,6 @@ public partial class tblOrderItem : IEntity
     public Guid MovieId { get; set; }
 
     public double Cost { get; set; }
-    public virtual tblMovie Movie { get; set; }
-    public virtual tblOrder Order { get; set; }
+    public virtual tblMovie? Movie { get; set; }
+    public virtual tblOrder? Order { get; set; }
 }

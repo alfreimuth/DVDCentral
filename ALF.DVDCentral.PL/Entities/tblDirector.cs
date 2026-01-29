@@ -10,5 +10,5 @@ public partial class tblDirector : IEntity
     public string FirstName { get; set; } = null!;
 
     public string LastName { get; set; } = null!;
-    public virtual ICollection<tblMovie> Movies { get; set; }
+    public virtual ICollection<tblMovie>? Movies { get; set; }
 }
