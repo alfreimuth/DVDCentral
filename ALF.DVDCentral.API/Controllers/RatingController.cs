@@ -1,9 +1,4 @@
-﻿using ALF.DVDCentral.BL;
-using ALF.DVDCentral.BL.Models;
-using ALF.DVDCentral.BL;
-using ALF.DVDCentral.BL.Models;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace ALF.DVDCentral.API.Controllers
 {
