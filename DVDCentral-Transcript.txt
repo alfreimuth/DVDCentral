@@ -1,31 +1,32 @@
 **********************
 PowerShell transcript start
-Start time: 20260130153234
+Start time: 20260130153453
 **********************
-15:32:35: Closing Visual Studio
-15:32:38: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Project-01)
-Removed 551 of 663 files [70.1 MB of 78.3 MB (508.9 MB/s)                                                            ]
+15:34:54: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Project-01)
+Removed 344 of 750 files [23.2 MB of 83.2 MB (199.4 MB/s)                                                            ]
   Story: 315 - Project #1 - Modify Azure DevOps - DVDCentral - Closed
   Story: 321 - Project #1 - Persistence Layer Work - Closed
   Story: 328 - Project #1 - Implement Code First - PL - Closed
-15:32:42: DVDCentral Project (DVDCentral\Project-01) : Stories: 3 Tasks: 19
-15:32:42: Commits between 01/16/2026 15:32:42 and 01/31/2026 15:32:42 : 8
+15:34:56: DVDCentral Project (DVDCentral\Project-01) : Stories: 3 Tasks: 19
+15:34:57: Commits between 01/16/2026 15:34:56 and 01/31/2026 15:34:56 : 10
 Total Deletes Committer             Total Edits Total Adds
 ------------- ---------             ----------- ----------
-         0.00 Foote, Brian                 0.00       1.00
+         0.00 Foote, Brian                 1.00       2.00
          0.00 Freimuth, Alexander L       80.00      17.00
-15:32:42: Checking for Instructor Test project...
-15:32:49: Project-01-UnitTests was not found.
-15:32:49: Deleting DVDCentral-Instructor folder...
-15:32:53: Building ALF.DVDCentral.BL.Models.Test : Completed successfully in 3.5735276 seconds.
-15:32:56: Building ALF.DVDCentral.BL.Test : Completed successfully in 3.2265377 seconds.
-15:33:02: Building ALF.DVDCentral.MigrationHandler : Completed successfully in 5.8401588 seconds.
-15:33:05: Building ALF.DVDCentral.PL.Test : Completed successfully in 3.048113 seconds.
-WARNING: FAILED to build "C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.UI\ALF.DVDCentral.UI.csproj". Please check the build log "C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.UI\ALF.DVDCentral.UI.csproj.msbuild.log" for details.
-15:33:10: Building ALF.DVDCentral.UI : Failed after 4.6063985 seconds. Check the build log file 'C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.UI\ALF.DVDCentral.UI.csproj.msbuild.log' for errors.
-15:33:10: Work Item Found: ID = 493, Title = Build failed: Project-01 01/30/2026
-15:33:10: Build failed, exiting...
+15:34:57: Checking for Instructor Test project...
+15:35:03: Project-01-UnitTests was not found.
+15:35:03: Deleting DVDCentral-Instructor folder...
+15:35:03: Found slnf file, building selected projects only.
+15:35:07: Building ALF.DVDCentral.BL.Models.Test : Completed successfully in 3.5486461 seconds.
+15:35:12: Building ALF.DVDCentral.MigrationHandler : Completed successfully in 4.9504002 seconds.
+15:35:15: Building ALF.DVDCentral.PL.Test : Completed successfully in 3.0740822 seconds.
+15:35:15: Deleting Database (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+15:35:22: Publishing Database (CodeFirst) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+15:35:28: Test Project Detected: ALF.DVDCentral.BL.Models.Test
+Missing Test File: testResults.trx
+15:35:34: Test Project Detected: ALF.DVDCentral.PL.Test
+15:35:39: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 43 Failed: 0
 **********************
 PowerShell transcript end
-End time: 20260130153310
+End time: 20260130153539
 **********************
