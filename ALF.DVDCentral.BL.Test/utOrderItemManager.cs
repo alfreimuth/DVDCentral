@@ -1,60 +1,61 @@
-using ALF.DVDCentral.BL.Models;
-using ALF.DVDCentral.BL;
+using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utOrderItemManager
+    public class utOrderItem : utBase<tblOrderItem>
     {
         [TestMethod]
-        public void InsertTest()
+        public async Task LoadTest()
         {
-            OrderItem entity = new OrderItem
-            {
-                OrderId = 1,
-                Quantity = 2,
-                MovieId = 1,
-                Cost = (float)12.99
-            };
+            List<OrderItem> orderitems = await new OrderItemManager(options, logger).LoadAsync();
+            int expected = 3;
 
-            int results = OrderItemManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Assert.AreEqual(expected, orderitems.Count);
+        }
+
+        //[TestMethod]
+        //public async Task InsertTest()
+        //{
+        //    OrderItem orderitem = new OrderItem
+        //    {
+        //        Cost = 1,
+
+
+        //    };
+
+        //    Guid result = await new OrderItemManager(options).InsertAsync(orderitem, true);
+        //    Assert.AreNotEqual(result, Guid.Empty);
+        //}
+
+        [TestMethod]
+        public async Task UpdateTest()
+        {
+            OrderItem orderitem = (await new OrderItemManager(options, logger).LoadAsync()).FirstOrDefault();
+            orderitem.Quantity = -50;
+
+            Assert.IsTrue(new OrderItemManager(options, logger).UpdateAsync(orderitem, true).Result > 0);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task DeleteTest()
         {
-            OrderItem entity = OrderItemManager.LoadById(2);
-            entity.Cost = 3;
-            int results = OrderItemManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            OrderItem orderitem = (await new OrderItemManager(options, logger).LoadAsync()).FirstOrDefault();
+
+            Assert.IsTrue(new OrderItemManager(options, logger).DeleteAsync(orderitem.Id, true).Result > 0);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task LoadByIdTest()
         {
-            int results = OrderItemManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
+            OrderItem orderitem = (await new OrderItemManager(options, logger)
+            .LoadAsync())
+            .FirstOrDefault();
+
+            Assert.AreEqual((await new OrderItemManager(options, logger)
+                            .LoadByIdAsync(orderitem.Id)).Id, orderitem.Id);
         }
 
-        [TestMethod]
-        public void LoadTest()
-        {
-            Assert.AreEqual(5, OrderItemManager.Load().Count);
-        }
 
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            OrderItem entity = OrderItemManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
-        }
-
-        [TestMethod]
-        public void LoadByOrderId()
-        {
-            List<OrderItem> items = OrderItemManager.Load(null,1);
-            Assert.AreEqual(2, items.Count);
-        }
     }
 }

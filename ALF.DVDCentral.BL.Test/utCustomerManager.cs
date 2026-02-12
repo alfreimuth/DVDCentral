@@ -1,72 +1,60 @@
-using ALF.DVDCentral.BL.Models;
-using ALF.DVDCentral.BL;
-using ALF.DVDCentral.PL;
-using Microsoft.EntityFrameworkCore.Storage;
-
-[assembly: DoNotParallelize]
+using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utCustomerManager
+    public class utCustomer : utBase<tblCustomer>
     {
-        public required DVDCentralEntities dc;
-        protected IDbContextTransaction? transaction;
+
         [TestMethod]
-        public void InsertTest1()
+        public async Task LoadAsyncTest()
         {
-            int id = 0;
-            int results = CustomerManager.Insert("Bobby", "Flay", 0, "123 Cook St", "Cooking", "FL", "78945", "7894561234", ref id, true);
-            Assert.AreEqual(6, id);
-            Assert.AreEqual(1, results);
+            List<Customer> customers = await new CustomerManager(options, logger).LoadAsync();
+            int expected = 4;
+            Assert.AreEqual(expected, customers.Count);
         }
 
         [TestMethod]
-        public void InsertTest2()
+        public async Task InsertTest()
         {
-            Customer entity = new Customer
+            Customer customer = new Customer
             {
-                FirstName = "John",
-                LastName = "Doe",
-                UserId = 1,
-                Address = "123 Main St",
-                City = "Anytown",
-                State = "CA",
-                Zip = "90210",
-                Phone = "555-1234"
+                FirstName = "XXXXX",
+                LastName = "XXXXX",
+                Address = "XXXXX",
+                City = "XXXXX",
+                State = "XX",
+                Zip = "XXXXX",
+                Phone = "XXX-XXX-XXXX",
+                UserId = (await new UserManager(options, logger).LoadAsync()).FirstOrDefault().Id
             };
 
-            int results = CustomerManager.Insert(entity, true);
-            Assert.IsGreaterThan(results, 0);
+            Guid result = await new CustomerManager(options, logger).InsertAsync(customer, true);
+            Assert.AreNotEqual(result, Guid.Empty);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task UpdateTest()
         {
-            Customer entity = CustomerManager.LoadById(1);
-            entity.FirstName = "Jane";
-            int results = CustomerManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            Customer customer = (await new CustomerManager(options, logger).LoadAsync()).FirstOrDefault();
+            customer.FirstName = "Blah blah";
+            Assert.IsTrue(new CustomerManager(options, logger).UpdateAsync(customer, true).Result > 0);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task DeleteTest()
         {
-            int results = CustomerManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
+            Customer customer = (await new CustomerManager(options, logger).LoadAsync()).FirstOrDefault(x => x.LastName == "Other");
+            Assert.IsTrue(new CustomerManager(options, logger).DeleteAsync(customer.Id, true).Result > 0);
         }
 
         [TestMethod]
-        public void LoadTest()
+        public async Task LoadByIdTest()
         {
-            Assert.HasCount(5, CustomerManager.Load());
+            Customer customer = (await new CustomerManager(options, logger).LoadAsync()).FirstOrDefault();
+            Assert.AreEqual(new CustomerManager(options, logger).LoadByIdAsync(customer.Id).Result.Id, customer.Id);
         }
 
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            Customer entity = CustomerManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
-        }
+
     }
 }

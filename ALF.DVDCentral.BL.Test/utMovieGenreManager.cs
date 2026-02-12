@@ -1,23 +1,33 @@
-using ALF.DVDCentral.BL.Models;
-using ALF.DVDCentral.BL;
+using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utMovieGenreManager
+    public class utMovieGenre : utBase<tblMovieGenre>
     {
+
         [TestMethod]
-        public void InsertTest()
+        public async Task InsertTest()
         {
-            int results = MovieGenreManager.Insert(1, 2, true);
-            Assert.IsTrue(results > 0);
+            int id = 0;
+            Guid genreId = (await new GenreManager(options, logger).LoadAsync()).FirstOrDefault().Id;
+            Guid movieId = (await new MovieManager(options, logger).LoadAsync()).FirstOrDefault().Id;
+            MovieGenre movieGenre = new MovieGenre()
+            {
+                MovieId = movieId,
+                GenreId = genreId
+            };
+
+            Guid results = await new MovieGenreManager(options, logger).InsertAsync(movieGenre, true);
+            Assert.AreNotEqual(Guid.Empty, results);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task DeleteTest()
         {
-            int results = MovieGenreManager.Delete(1, 1, true);
-            Assert.AreNotEqual(0, results);
+            Guid id = (await new MovieGenreManager(options, logger).LoadAsync()).FirstOrDefault().Id;
+            int results = await new MovieGenreManager(options, logger).DeleteAsync(id, true);
+            Assert.AreEqual(1, results);
         }
     }
 }

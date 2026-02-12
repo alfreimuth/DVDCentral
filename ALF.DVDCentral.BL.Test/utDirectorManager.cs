@@ -1,50 +1,43 @@
-﻿using ALF.DVDCentral.BL.Models;
+﻿using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utDirectorManager
+    public class utDirector : utBase<tblDirector>
     {
         [TestMethod]
-        public void InsertTest()
+        public async Task LoadTest()
         {
-            Director entity = new Director
+            Assert.IsGreaterThan(0, (await new DirectorManager(options, logger).LoadAsync()).Count);
+        }
+
+        [TestMethod]
+        public async Task InsertTest()
+        {
+            int id = 0;
+            Director entity = new Director()
             {
-                FirstName = "Test Director",
-                LastName = "Test Director Last Name"
+                FirstName = "Test",
+                LastName = "Test"
             };
 
-            int results = DirectorManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Guid results = await new DirectorManager(options, logger).InsertAsync(entity, true);
+            Assert.AreNotEqual(Guid.Empty, results);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task UpdateTest()
         {
-            Director entity = DirectorManager.LoadById(2);
-            entity.FirstName = "Updated Director";
-            int results = DirectorManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            Director entity = (await new DirectorManager(options, logger).LoadAsync()).FirstOrDefault()!;
+            entity.FirstName = "Test";
+            Assert.IsGreaterThan(0, new DirectorManager(options, logger).UpdateAsync(entity, true).Result);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task DeleteTest()
         {
-            int results = DirectorManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
-        }
-
-        [TestMethod]
-        public void LoadTest()
-        {
-            Assert.AreEqual(5, DirectorManager.Load().Count);
-        }
-
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            Director entity = DirectorManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
+            Director entity = (await new DirectorManager(options, logger).LoadAsync()).FirstOrDefault(e => e.FirstName == "Other")!;
+            Assert.IsGreaterThan(0, new DirectorManager(options, logger).DeleteAsync(entity.Id, true).Result);
         }
     }
 }

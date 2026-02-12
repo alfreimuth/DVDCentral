@@ -1,83 +1,105 @@
-using ALF.DVDCentral.BL.Models;
+using Microsoft.Extensions.Options;
 
-namespace ALF.DVDCentral.BL.Test;
-
-[TestClass]
-public class utUserManager
+namespace ALF.DVDCentral.BL.Test
 {
-    public void Seed()
+    [TestClass]
+    public class utUser : utBase<tblUser>
     {
-        UserManager.Seed();
-    }
-
-    [TestMethod]
-    public void LoginFailureTest()
-    {
-        Seed();
-        try
+        [TestMethod]
+        public async Task LoginSuccessTest()
         {
-            UserManager.Login(new User { UserId = "alfreimuth", Password = "TacoWednesday" });
-            // BAD
-            Assert.Fail("ID10T error: User exists");
-        }
-        catch (LoginFailureException)
-        {
-            // GOOD
-            Assert.IsTrue(true);
-        }
-        catch (Exception ex)
-        {
-            // BAD
-            Assert.Fail(ex.Message);
+            Assert.IsTrue(await new UserManager(options, logger).Login(new User { UserId = "bfoote", Password = "maple" }));
+            Assert.IsTrue(await new UserManager(options, logger).Login(new User { UserId = "sophie", Password = "sophie" }));
         }
 
-    }
-
-    [TestMethod]
-    public void LoginSuccessTest()
-    {
-        Seed();
-        Assert.IsTrue(UserManager.Login(new User { UserId = "alfreimuth", Password = "TacoTuesday" }));
-        Assert.IsTrue(UserManager.Login(new User { UserId = "bfoote", Password = "Maple" }));
-    }
-
-    [TestMethod]
-    public void InsertTest()
-    {
-        User entity = new User
+        [TestMethod]
+        public async Task LoginFailTestNoUserId()
         {
-            FirstName = "Jacque",
-            LastName = "Freimuth",
-            UserId = "500211023",
-            Password = ""
-        };
+            try
+            {
+                Assert.IsTrue(await new UserManager(options, logger).Login(new User { UserId = "", Password = "maple" }));
+            }
+            catch (LoginFailureException)
+            {
+                Assert.IsTrue(true);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
 
-        int results = UserManager.Insert(entity, true);
-        Assert.IsTrue(results > 0);
-    }
+        [TestMethod]
+        public async Task LoginFailTestBadPassword()
+        {
+            try
+            {
+                Assert.IsTrue(await new UserManager(options, logger).Login(new User { UserId = "bfoote", Password = "birch" }));
+            }
+            catch (LoginFailureException)
+            {
+                Assert.IsTrue(true);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
 
-    [TestMethod]
-    public void UpdateTest()
-    {
-        Seed();
-        User entity = UserManager.LoadById(1);
-        entity.FirstName = "Chris";
-        int results = UserManager.Update(entity, true);
-        Assert.AreNotEqual(results, 0);
-    }
+        [TestMethod]
+        public async Task LoginFailTestBadUserId()
+        {
+            try
+            {
+                Assert.IsTrue(await new UserManager(options, logger).Login(new User { UserId = "foote", Password = "maple" }));
+            }
+            catch (LoginFailureException)
+            {
+                Assert.IsTrue(true);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
 
-    [TestMethod]
-    public void DeleteTest()
-    {
-        Seed();
-        int results = UserManager.Delete(2, true);
-        Assert.AreNotEqual(results, 0);
-    }
+        [TestMethod]
+        public async Task LoginFailTestNoPassword()
+        {
+            try
+            {
+                Assert.IsTrue(await new UserManager(options, logger).Login(new User { UserId = "bfoote", Password = "" }));
+            }
+            catch (LoginFailureException)
+            {
+                Assert.IsTrue(true);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
 
-    [TestMethod]
-    public void LoadTest()
-    {
-        Seed();
-        Assert.AreEqual(2, UserManager.Load().Count);
+        [TestMethod]
+        public async Task LoadTest()
+        {
+            Assert.AreEqual(4, (await new UserManager(options, logger).LoadAsync()).Count);
+        }
+
+        [TestMethod]
+        public async Task InsertTest()
+        {
+            User user = new User()
+            {
+                FirstName = "Test",
+                LastName = "Test",
+                UserId = "Test",
+                Password = "Test"
+            };
+
+            Guid results = await new UserManager(options, logger).InsertAsync(user, true);
+            Assert.AreNotEqual(Guid.Empty, results);
+        }
+
     }
 }

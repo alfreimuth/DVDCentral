@@ -1,49 +1,49 @@
-﻿using ALF.DVDCentral.BL.Models;
+﻿using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utRatingManager
+    public class utRating : utBase<tblRating>
     {
         [TestMethod]
-        public void InsertTest()
+        public async Task LoadTest()
         {
-            Rating entity = new Rating
+            Assert.AreEqual(5, (await new RatingManager(options, logger).LoadAsync()).Count);
+        }
+
+
+        [TestMethod]
+        public async Task InsertTest()
+        {
+            Rating entity = new Rating()
             {
-                Description = "Test Rating"
+                Description = "Test"
             };
 
-            int results = RatingManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Guid results = await new RatingManager(options, logger).InsertAsync(entity, true);
+            Assert.AreNotEqual(Guid.Empty, results);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task UpdateTest()
         {
-            Rating entity = RatingManager.LoadById(2);
-            entity.Description = "Updated Rating";
-            int results = RatingManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            Rating entity = (await new RatingManager(options, logger).LoadAsync()).FirstOrDefault();
+            entity.Description = "Blah blah";
+            Assert.IsTrue(new RatingManager(options, logger).UpdateAsync(entity, true).Result > 0);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task DeleteTest()
         {
-            int results = RatingManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
+            Rating entity = (await new RatingManager(options, logger).LoadAsync()).FirstOrDefault(x => x.Description == "Other");
+            Assert.IsTrue(new RatingManager(options, logger).DeleteAsync(entity.Id, true).Result > 0);
         }
 
         [TestMethod]
-        public void LoadTest()
+        public async Task LoadByIdTest()
         {
-            Assert.AreEqual(5, RatingManager.Load().Count);
-        }
-
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            Rating entity = RatingManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
+            Rating entity = (await new RatingManager(options, logger).LoadAsync()).FirstOrDefault();
+            Assert.AreEqual(new RatingManager(options, logger).LoadByIdAsync(entity.Id).Result.Id, entity.Id);
         }
     }
 }

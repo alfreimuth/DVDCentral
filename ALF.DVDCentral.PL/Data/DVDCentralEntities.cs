@@ -1,6 +1,8 @@
 ﻿using ALF.DVDCentral.PL.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace ALF.DVDCentral.PL.Data
 {
@@ -636,13 +638,11 @@ namespace ALF.DVDCentral.PL.Data
 
         }
 
-        private static string GetHash(string Password)
+        private static string GetHash(string password)
         {
-            using (var hasher = new System.Security.Cryptography.SHA1Managed())
-            {
-                var hashbytes = System.Text.Encoding.UTF8.GetBytes(Password);
-                return Convert.ToBase64String(hasher.ComputeHash(hashbytes));
-            }
+            var hasher = SHA1.Create();
+            var hashbytes = Encoding.UTF8.GetBytes(password);
+            return Convert.ToBase64String(hasher.ComputeHash(hashbytes));
         }
 
     }
