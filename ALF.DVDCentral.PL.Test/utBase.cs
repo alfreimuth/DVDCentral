@@ -1,4 +1,6 @@
-﻿namespace ALF.DVDCentral.PL.Test
+﻿using ALF.DVDCentral.PL.Data;
+
+namespace ALF.DVDCentral.PL.Test
 {
     [TestClass]
     public abstract class utBase<T> where T : class
@@ -6,8 +8,9 @@
         public required DVDCentralEntities dc;
         protected IDbContextTransaction? transaction;
 
-        private IConfigurationRoot? configuration;
+        private IConfigurationRoot configuration;
         private DbContextOptions<DVDCentralEntities> options;
+
 
         public utBase()
         {
@@ -19,6 +22,7 @@
 
             options = new DbContextOptionsBuilder<DVDCentralEntities>()
                 .UseSqlServer(configuration.GetConnectionString("DVDCentralConnection"))
+                .UseLazyLoadingProxies()
                 .Options;
 
             dc = new DVDCentralEntities(options);
@@ -37,6 +41,7 @@
         public void LoadTest(int expected)
         {
             Assert.HasCount(expected, dc.Set<T>().ToList());
+
         }
 
         public int InsertTest(T entity)
@@ -44,6 +49,7 @@
             dc.Set<T>().Add(entity);
             return dc.SaveChanges();
         }
+
 
         public int DeleteTest(T entity)
         {

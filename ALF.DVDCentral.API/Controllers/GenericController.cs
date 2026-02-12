@@ -1,6 +1,4 @@
 ﻿
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace ALF.DVDCentral.API.Controllers
 {
