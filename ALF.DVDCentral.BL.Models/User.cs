@@ -9,14 +9,17 @@ namespace ALF.DVDCentral.BL.Models
 {
     public class User
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [DisplayName("First Name")]
-        public string FirstName { get; set; }
+        public string FirstName { get; set; } = string.Empty;
         [DisplayName("Last Name")]
-        public string LastName { get; set; }
-        public string Password { get; set; }
+        public string LastName { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
         [DisplayName("User Id")]
-        public string UserId { get; set; }
+        public string UserId { get; set; } = string.Empty;
+        [DisplayName("Image")]
+        public string ImagePath { get; set; } = string.Empty;
+        [DisplayName("Full Name")]
         public string FullName { get { return $"{LastName}, {FirstName}"; } }
     }
 }

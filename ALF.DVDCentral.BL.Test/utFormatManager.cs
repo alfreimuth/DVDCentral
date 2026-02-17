@@ -1,49 +1,49 @@
-﻿using ALF.DVDCentral.BL.Models;
+﻿using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utFormatManager
+    public class utFormat : utBase<tblFormat>
     {
         [TestMethod]
-        public void InsertTest()
+        public async Task LoadTest()
         {
-            Format entity = new Format
+            Assert.AreEqual(4, (await new FormatManager(options, logger).LoadAsync()).Count);
+        }
+
+
+        [TestMethod]
+        public async Task InsertTest()
+        {
+            Format entity = new Format()
             {
-                Description = "Test Format"
+                Description = "Test"
             };
 
-            int results = FormatManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Guid results = await new FormatManager(options, logger).InsertAsync(entity, true);
+            Assert.AreNotEqual(Guid.Empty, results);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task UpdateTest()
         {
-            Format entity = FormatManager.LoadById(2);
-            entity.Description = "Updated Format";
-            int results = FormatManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            Format entity = (await new FormatManager(options, logger).LoadAsync()).FirstOrDefault();
+            entity.Description = "Blah blah";
+            Assert.IsTrue(new FormatManager(options, logger).UpdateAsync(entity, true).Result > 0);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task DeleteTest()
         {
-            int results = FormatManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
+            Format entity = (await new FormatManager(options, logger).LoadAsync()).FirstOrDefault(x => x.Description == "Other");
+            Assert.IsTrue(new FormatManager(options, logger).DeleteAsync(entity.Id, true).Result > 0);
         }
 
         [TestMethod]
-        public void LoadTest()
+        public async Task LoadByIdTest()
         {
-            Assert.AreEqual(3, FormatManager.Load().Count);
-        }
-
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            Format entity = FormatManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
+            Format entity = (await new FormatManager(options, logger).LoadAsync()).FirstOrDefault();
+            Assert.AreEqual(new FormatManager(options, logger).LoadByIdAsync(entity.Id).Result.Id, entity.Id);
         }
     }
 }

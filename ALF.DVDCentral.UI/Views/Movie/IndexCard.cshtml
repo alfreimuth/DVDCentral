@@ -17,25 +17,27 @@
                     <h5>@Html.DisplayFor(modelItem => item.Title)</h5>
                 </div>
                 <div class="card-body">
-                        <div class="card-img" style="background-image: url('/images/@item.ImagePath');" onclick="on('/images/@item.ImagePath')">
-
-                    </div>
-                    <h5>@Html.DisplayFor(modelItem => item.DirectorId)</h5>
-                    <h5>@Html.DisplayFor(modelItem => item.FormatId)</h5>
-                    <h5>@Html.DisplayFor(modelItem => item.RatingId)</h5>
+                    <img class="imagepropmedium"
+                         alt="@item.Title"
+                         onclick="on('/images/@item.ImagePath')"
+                         src="~/images/@item.ImagePath" />
+                    <h5>@Html.DisplayFor(modelItem => item.Description)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.Cost)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.InStkQty)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.RatingDescription)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.FormatDescription)</h5>
+                    <h5>@Html.DisplayFor(modelItem => item.DirectorFullName)</h5>
                 </div>
                 <div class="card-footer">
-                    @*<a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>*@
-                    <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@item.Id">Details</a>
-                    <a class="btn btn-sm btn-primary" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    <a class="btn btn-sm btn-primary" asp-controller="ShoppingCart" 
-                                                      asp-action ="Add" 
-                                                      asp-route-id ="@item.Id">+</a>
-                    @* <input class="btn btn-sm btn-primary"
+                    <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Edit">Edit</a>
+                    <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Details">Details</a>
+                    <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Delete">Delete</a>
+                    @* <a class="btn btn-sm btn-primary" asp-route-id="@item.Id" asp-action="Add" asp-controller="ShoppingCart">+</a> *@
+                    <input class="btn btn-sm btn-primary"
                            type="button"
-                           onclick="AddToCart(@item.Id)" value="+"/> *@
-
-                 </div>
+                           onclick="AddToCart(@item.Id)"
+                           value="+" />
+                </div>
              </div>
          </div>
     }    

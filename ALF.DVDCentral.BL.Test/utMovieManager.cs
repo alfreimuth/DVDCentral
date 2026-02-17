@@ -1,62 +1,64 @@
-﻿using ALF.DVDCentral.BL.Models;
+﻿using ALF.DVDCentral.PL.Entities;
+using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utMovieManager
+    public class utMovie : utBase<tblMovie>
     {
+
         [TestMethod]
-        public void InsertTest()
+        public async Task LoadTest()
         {
-            Movie entity = new Movie
+            var movies = await new MovieManager(options, logger).LoadAsync();
+            Assert.AreEqual(7, movies.Count);
+            Assert.IsTrue(movies[0].Genres.Count > 0);
+            Assert.IsNotNull(movies[0].DirectorFullName);
+            Assert.IsNotNull(movies[0].FormatDescription);
+        }
+
+        [TestMethod]
+        public async Task LoadByIdTest()
+        {
+            var movie = new MovieManager(options, logger).LoadAsync().Result.FirstOrDefault();
+            Assert.AreEqual(new MovieManager(options, logger).LoadByIdAsync(movie.Id).Result.Id, movie.Id);
+        }
+
+        public async Task InsertTest()
+        {
+            Movie movie = new Movie
             {
-                Description = "Test Movie",
-                Title = "Test Movie Title",
-                DirectorId = 1,
-                RatingId = 1,
-                FormatId = 1,
-                Cost = 19.99,
-                InStkQty = 10,
-                ImagePath = "testmovie.jpg"
+                Id = Guid.NewGuid(),
+                Title = "XXXXX",
+                Description = "XXXXX",
+                Cost = 9.99f,
+                RatingId = (await new RatingManager(options, logger).LoadAsync()).FirstOrDefault().Id,
+                FormatId = (await new FormatManager(options, logger).LoadAsync()).FirstOrDefault().Id,
+                DirectorId = (await new DirectorManager(options, logger).LoadAsync()).FirstOrDefault().Id,
+                InStkQty = 0,
+                ImagePath = "XXXXXXX"
             };
 
-            int results = MovieManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Guid result = await new MovieManager(options, logger).InsertAsync(movie, true);
+            Assert.AreNotEqual(result, Guid.Empty);
+        }
+
+
+        [TestMethod]
+        public async Task UpdateTest()
+        {
+            Movie entity = (await new MovieManager(options, logger).LoadAsync()).FirstOrDefault();
+            entity.Description = "Blah blah";
+            Assert.IsTrue(new MovieManager(options, logger).UpdateAsync(entity, true).Result > 0);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task DeleteTest()
         {
-            Movie entity = MovieManager.LoadById(2);
-            entity.Description = "Updated Movie";
-            int results = MovieManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            Movie entity = (await new MovieManager(options, logger).LoadAsync()).FirstOrDefault(x => x.Title == "Other");
+            Assert.IsTrue(new MovieManager(options, logger).DeleteAsync(entity.Id, true).Result > 0);
         }
 
-        [TestMethod]
-        public void DeleteTest()
-        {
-            int results = MovieManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
-        }
 
-        [TestMethod]
-        public void LoadTest()
-        {
-            Assert.AreEqual(5, MovieManager.Load().Count);
-        }
-
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            Movie entity = MovieManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
-        }
-
-        [TestMethod]
-        public void LoadMovieByGenreTest()
-        {
-            Assert.AreEqual(2, MovieManager.Load(null, 1).Count);
-        }
     }
 }

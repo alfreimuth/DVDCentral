@@ -1,42 +1,33 @@
-﻿using ALF.DVDCentral.BL.Models;
-using ALF.DVDCentral.PL;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ALF.DVDCentral.BL
+﻿namespace ALF.DVDCentral.BL
 {
-    public static class MovieGenreManager
+    public class MovieGenreManager : GenericManager<tblMovieGenre>
     {
-        public static int Insert(int m_id, int g_id, bool rollback = false)
+        public MovieGenreManager(DbContextOptions<DVDCentralEntities> options, ILogger logger) : base(options, logger) { }
+
+        public async Task<Guid> InsertAsync(MovieGenre moviegenre, bool rollback = false)
         {
             try
             {
-                int results = 0;
+                tblMovieGenre row = Map<MovieGenre, tblMovieGenre>(moviegenre);
+                return await base.InsertAsync(row,
+                                              null,
+                                              rollback);
+            }
+            catch (Exception)
+            {
 
-                using (DVDCentralEntities dc = new DVDCentralEntities())
-                {
-                    IDbContextTransaction transaction = null;
-                    if (rollback)
-                    {
-                        transaction = dc.Database.BeginTransaction();
-                    }
+                throw;
+            }
+        }
 
-                    tblMovieGenre row = new tblMovieGenre();
-
-                    row.Id = dc.tblMovieGenres.Any() ? dc.tblMovieGenres.Max(e => e.Id) + 1 : 1;
-
-                    row.MovieId = m_id;
-                    row.GenreId = g_id;
-
-                    dc.tblMovieGenres.Add(row);
-
-                    results = dc.SaveChanges();
-                    if (rollback) transaction.Rollback();
-                }
-                return results;
+        public async Task<int> UpdateAsync(MovieGenre moviegenre, bool rollback = false)
+        {
+            try
+            {
+                tblMovieGenre row = Map<MovieGenre, tblMovieGenre>(moviegenre);
+                return await base.UpdateAsync(row,
+                                              null,
+                                              rollback);
             }
             catch (Exception)
             {
@@ -44,25 +35,15 @@ namespace ALF.DVDCentral.BL
             }
         }
 
-        public static int Delete(int m_id, int g_id, bool rollback = false)
+
+        public async Task<List<MovieGenre>> LoadAsync()
         {
             try
             {
-                int results = 0;
-
-                using (DVDCentralEntities dc = new DVDCentralEntities())
-                {
-                    IDbContextTransaction transaction = null;
-                    if (rollback) transaction = dc.Database.BeginTransaction();
-
-                    tblMovieGenre row = dc.tblMovieGenres.FirstOrDefault(e => e.MovieId == m_id && e.GenreId == g_id)!;
-
-                    dc.tblMovieGenres.Remove(row);
-
-                    results = dc.SaveChanges();
-                    if (rollback) transaction.Rollback();
-                }
-                return results;
+                List<MovieGenre> rows = new List<MovieGenre>();
+                (await base.LoadAsync())
+                    .ForEach(e => rows.Add(Map<tblMovieGenre, MovieGenre>(e)));
+                return rows;
             }
             catch (Exception)
             {

@@ -1,15 +1,20 @@
-﻿using ALF.DVDCentral.BL;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
-namespace ALF.Declaration.UI.ViewComponents
+namespace FVTC.DVDCentral.UI.ViewComponents
 {
     public class Sidebar : ViewComponent
     {
+        private ApiClient apiClient;
+
+        public Sidebar(ApiClient apiClient)
+        {
+            this.apiClient = apiClient;
+        }
+
         public IViewComponentResult Invoke()
         {
-            return View(GenreManager
-                .Load()
-                .OrderBy(g => g.Description));
+            var entities = apiClient.GetList<Genre>(typeof(Genre).Name);
+            return View(entities);
         }
     }
 }

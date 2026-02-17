@@ -1,13 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.BL.Models", "ALF.DVDCentral.BL.Models\ALF.DVDCentral.BL.Models.csproj", "{92AE3F18-882F-4B4F-B596-62EFAD3FF5BB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.BL.Models.Test", "ALF.DVDCentral.BL.Models.Test\ALF.DVDCentral.BL.Models.Test.csproj", "{B18D4C73-303C-4318-B45C-D0AFCE2F24AA}"
-EndProject
-Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "ALF.DVDCentral.DB", "ALF.DVDCentral.DB\ALF.DVDCentral.DB.sqlproj", "{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -23,6 +21,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.UI", "ALF.DV
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.UI.Test", "ALF.DVDCentral.UI.Test\ALF.DVDCentral.UI.Test.csproj", "{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.API", "ALF.DVDCentral.API\ALF.DVDCentral.API.csproj", "{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.MigrationHandler", "ALF.DVDCentral.MigrationHandler\ALF.DVDCentral.MigrationHandler.csproj", "{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.API.Test", "ALF.DVDCentral.API.Test\ALF.DVDCentral.API.Test.csproj", "{4A8F6AB9-CB0F-4DFE-9B5F-1B6D8ED37D7C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FVTC.Utility", "FVTC.Utility\FVTC.Utility.csproj", "{144D72C5-A7D5-4C3E-B1A9-BB49C5A5F6CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.UIConsole", "ALF.DVDCentral.UIConsole\ALF.DVDCentral.UIConsole.csproj", "{3324533D-458C-424A-9B00-8F1B6D24B79D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.WPFUI", "ALF.DVDCentral.WPFUI\ALF.DVDCentral.WPFUI.csproj", "{2DE952D8-C6A6-4003-AEBE-BCB67F48B7BE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -37,12 +47,6 @@ Global
 		{B18D4C73-303C-4318-B45C-D0AFCE2F24AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B18D4C73-303C-4318-B45C-D0AFCE2F24AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B18D4C73-303C-4318-B45C-D0AFCE2F24AA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D2BE93A0-1644-4B94-BA41-24BDB85CA02E}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{AF6388D7-49EF-46AD-9A14-D71353B4D189}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AF6388D7-49EF-46AD-9A14-D71353B4D189}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AF6388D7-49EF-46AD-9A14-D71353B4D189}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -67,6 +71,30 @@ Global
 		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1C62BD6-31F8-4EBA-AED9-1B7B73E3EDA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C55AE6E7-64A5-4407-8126-4DDF6DDEE30D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A8F6AB9-CB0F-4DFE-9B5F-1B6D8ED37D7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A8F6AB9-CB0F-4DFE-9B5F-1B6D8ED37D7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A8F6AB9-CB0F-4DFE-9B5F-1B6D8ED37D7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A8F6AB9-CB0F-4DFE-9B5F-1B6D8ED37D7C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{144D72C5-A7D5-4C3E-B1A9-BB49C5A5F6CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{144D72C5-A7D5-4C3E-B1A9-BB49C5A5F6CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{144D72C5-A7D5-4C3E-B1A9-BB49C5A5F6CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{144D72C5-A7D5-4C3E-B1A9-BB49C5A5F6CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3324533D-458C-424A-9B00-8F1B6D24B79D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3324533D-458C-424A-9B00-8F1B6D24B79D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3324533D-458C-424A-9B00-8F1B6D24B79D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3324533D-458C-424A-9B00-8F1B6D24B79D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DE952D8-C6A6-4003-AEBE-BCB67F48B7BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DE952D8-C6A6-4003-AEBE-BCB67F48B7BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DE952D8-C6A6-4003-AEBE-BCB67F48B7BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DE952D8-C6A6-4003-AEBE-BCB67F48B7BE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

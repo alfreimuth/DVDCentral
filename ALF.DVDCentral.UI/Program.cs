@@ -1,11 +1,13 @@
-using ALF.DVDCentral.UI.Controllers;
+using FVTC.Utility;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Add session config to the builder
+// Add the ability to access http context (session in this case)
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromSeconds(1000);
@@ -13,11 +15,17 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-builder.Services.AddHttpContextAccessor();
+//builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://localhost:7156/api/") });
+builder.Services.AddSingleton(sp => new ApiClient("https://localhost:7156/api/"));
+//builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://dvdcentralapi-120212964.azurewebsites.net/api/") });
 
-
+builder.Services
+    .AddLogging(c => c.AddDebug())
+    .AddLogging(c => c.AddConsole());
 
 var app = builder.Build();
+
+app.Logger.LogWarning("Here");
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -32,11 +40,12 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthorization();
 app.UseSession();
+
+app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Movie}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

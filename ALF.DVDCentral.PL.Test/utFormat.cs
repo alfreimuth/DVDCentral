@@ -1,79 +1,49 @@
 namespace ALF.DVDCentral.PL.Test;
 
 [TestClass]
-public class utFormat
+public class utFormat : utBase<tblFormat>
 {
-    protected DVDCentralEntities dc;
-    protected IDbContextTransaction transaction;
-    [TestInitialize]
-    public void Initialize()
-    {
-        dc = new DVDCentralEntities();
-        transaction = dc.Database.BeginTransaction();
-    }
-
-    [TestCleanup]
-    public void Cleanup()
-    {
-        transaction.Rollback();
-        transaction.Dispose();
-        transaction = null;
-    }
-
     [TestMethod]
-    public void LoadTest()
+    public void LoadFormatsTest()
     {
-        int expected = 3;
-
-        var entities = dc.tblFormats;
-
-        Assert.AreEqual(expected, entities.Count());
+        LoadTest(4);
     }
 
     [TestMethod]
     public void LoadIdTest()
     {
-        tblFormat entity = dc.tblFormats.Where(p => p.Id == 2).FirstOrDefault()!;
-        Assert.IsNotNull(entity);
+        var item = base.LoadTest()!.FirstOrDefault();
+        tblFormat entity = dc?.tblFormats.Where(p => p.Id == item!.Id).FirstOrDefault()!;
+        Assert.AreEqual(item?.Id, entity.Id);
     }
 
     [TestMethod]
     public void InsertTest()
     {
-        int expected = 1;
-
         tblFormat entity = new tblFormat();
         entity.Description = "Test";
-        entity.Id = -1;
 
-        dc.tblFormats.Add(entity);
-
-        int actual = dc.SaveChanges();
-
-        Assert.AreEqual(expected, actual);
+        Assert.AreEqual(1, InsertTest(entity));
     }
 
     [TestMethod]
     public void DeleteTest()
     {
-        int expected = 1;
-        tblFormat entity = dc.tblFormats.FirstOrDefault(p => p.Id == 2)!;
-        dc.tblFormats.Remove(entity);
-        int actual = dc.SaveChanges();
+        tblFormat entity = base.LoadTest().FirstOrDefault(e => e.Description == "Other")!;
 
-        Assert.AreEqual(expected, actual);
+        int result = DeleteTest(entity);
+        Assert.AreNotEqual(0, result);
     }
 
     [TestMethod]
     public void UpdateTest()
     {
-        int expected = 1;
+        tblFormat entity = base.LoadTest().FirstOrDefault(e => e.Description == "Other")!;
 
-        tblFormat entity = dc.tblFormats.FirstOrDefault(p => p.Id == 2)!;
         entity.Description = "Test";
 
-        int actual = dc.SaveChanges();
+        int result = UpdateTest(entity);
 
-        Assert.AreEqual(expected, actual);
+        Assert.IsGreaterThan(0, result);
     }
 }

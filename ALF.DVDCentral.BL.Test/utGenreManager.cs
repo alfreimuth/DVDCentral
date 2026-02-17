@@ -1,49 +1,51 @@
-﻿using ALF.DVDCentral.BL.Models;
+﻿using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
 {
     [TestClass]
-    public class utGenreManager
+    public class utGenre : utBase<tblGenre>
     {
         [TestMethod]
-        public void InsertTest()
+        public async Task LoadTest()
         {
-            Genre entity = new Genre
+            Assert.AreEqual(10, (await new GenreManager(options, logger).LoadAsync()).Count);
+
+        }
+
+
+        [TestMethod]
+        public async Task InsertTest()
+        {
+            Genre entity = new Genre()
             {
-                Description = "Test Genre"
+                Description = "Test"
             };
 
-            int results = GenreManager.Insert(entity, true);
-            Assert.IsTrue(results > 0);
+            Guid results = await new GenreManager(options, logger).InsertAsync(entity, true);
+            Assert.AreNotEqual(Guid.Empty, results);
         }
 
         [TestMethod]
-        public void UpdateTest()
+        public async Task UpdateTest()
         {
-            Genre entity = GenreManager.LoadById(2);
-            entity.Description = "Updated Genre";
-            int results = GenreManager.Update(entity, true);
-            Assert.AreNotEqual(0, results);
+            Genre entity = (await new GenreManager(options, logger).LoadAsync()).FirstOrDefault();
+            entity.Description = "Blah blah";
+            Assert.IsTrue(new GenreManager(options, logger).UpdateAsync(entity, true).Result > 0);
         }
 
         [TestMethod]
-        public void DeleteTest()
+        public async Task DeleteTest()
         {
-            int results = GenreManager.Delete(3, true);
-            Assert.AreNotEqual(0, results);
+            Genre entity = (await new GenreManager(options, logger).LoadAsync()).FirstOrDefault(x => x.Description == "Other");
+            Assert.IsTrue(new GenreManager(options, logger).DeleteAsync(entity.Id, true).Result > 0);
         }
 
         [TestMethod]
-        public void LoadTest()
+        public async Task LoadByIdTest()
         {
-            Assert.AreEqual(5, GenreManager.Load().Count);
-        }
+            Genre entity = (await new GenreManager(options, logger).LoadAsync()).FirstOrDefault();
+            Assert.AreEqual(new GenreManager(options, logger).LoadByIdAsync(entity.Id).Result.Id, entity.Id);
 
-        [TestMethod]
-        public void LoadByIdTest()
-        {
-            Genre entity = GenreManager.LoadById(1);
-            Assert.AreEqual(1, entity.Id);
         }
     }
 }

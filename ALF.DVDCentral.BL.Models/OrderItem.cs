@@ -1,17 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace ALF.DVDCentral.BL.Models
 {
     public class OrderItem
     {
-        public int Id { get; set; }
-        public int OrderId { get; set; }
+        public Guid Id { get; set; }
+        [DisplayName("Order #")]
+        public Guid OrderId { get; set; }
         public int Quantity { get; set; }
-        public int MovieId { get; set; }
-        public double Cost { get; set; }
+        [DisplayName("Movie Id")]
+        public Guid MovieId { get; set; }
+        [DisplayName("Movie Title")]
+        public string Title { get; set; } = string.Empty;
+        [DisplayName("Image")]
+        public string ImagePath { get; set; } = string.Empty;
+        [DisplayFormat(DataFormatString = "{0:C}")]
+        public float Cost { get; set; }
     }
 }

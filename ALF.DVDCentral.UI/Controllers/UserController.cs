@@ -1,135 +1,132 @@
-﻿using ALF.DVDCentral.BL;
-using ALF.DVDCentral.BL.Models;
-using ALF.DVDCentral.UI.Extensions;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿//using Microsoft.AspNetCore.Http.Extensions;
+//using Microsoft.AspNetCore.Mvc;
+//using ALF.DVDCentral.PL;
+//using ALF.DVDCentral.UI.Extensions;
+//using ALF.DVDCentral.UI.Models;
 
-namespace ALF.DVDCentral.UI.Controllers
-{
-    public class UserController : Controller
-    {
+//namespace ALF.DVDCentral.UI.Controllers
+//{
+//    public class UserController : Controller
+//    {
+//        public ActionResult Index()
+//        {
+//            ViewBag.Title = "List of All Users";
+//            return View(UserManager.Load());
+//        }
 
-        public IActionResult Seed()
-        {
-            UserManager.Seed();
-            return View();
-        }
+//        private void SetUser(User user)
+//        {
+//            HttpContext.Session.SetObject("user", user);
 
-        public IActionResult Logout()
-        {
-            HttpContext?.Session.SetObject("user", null);
-            HttpContext?.Session.SetObject("fullname", string.Empty);
-            return View();
-        }
+//            if(user != null)
+//            {
+//                HttpContext.Session.SetObject("fullname", "Welcome " + user.UserFullName);
+//                HttpContext.Session.SetObject("userID", user.Id);
+//            }
+//            else
+//            {
+//                HttpContext.Session.SetObject("fullname", string.Empty);
+//                HttpContext.Session.SetObject("userID", string.Empty);
+//            }
+//        }
 
-        public IActionResult Login(string returnUrl)
-        {
-            TempData["returnurl"] = returnUrl;
-            ViewBag.Title = "Login";
-            return View();
-        }
+//        public IActionResult Logout()
+//        {
+//            ViewBag.Title = "Logout";
+//            SetUser(null);
+//            return View();
+//        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Login(User user)
-        {
-            try
-            {
-                bool result = UserManager.Login(user);
+//        public IActionResult Login(string returnUrl)
+//        {
+//            TempData["returnUrl"] = returnUrl;
+//            ViewBag.Title = "Login";
+//            return View();
+//        }
 
-                // If I get here, I was able to login
+//        [HttpPost]
+//        public IActionResult Login(User user)
+//        {
+//            try
+//            {
+//                bool result = UserManager.Login(user);
+//                SetUser(user);
 
-                HttpContext?.Session.SetObject("user", user);
-                HttpContext?.Session.SetObject("fullname", user.FullName);
+//                if (TempData["returnUrl"] != null)
+//                    return Redirect(TempData["returnUrl"]?.ToString());
+//                return RedirectToAction(nameof(Index), "Movie");
+//            }
+//            catch (Exception ex)
+//            {
+//                ViewBag.Title = "Login";
+//                ViewBag.Error = ex.Message;
+//                return View(user);
+//            }
+//        }
 
-                if (TempData?["returnurl"] != null)
-                    return Redirect(TempData["returnurl"]?.ToString()!);
+//        // GET: UserController/Create
+//        public ActionResult Create()
+//        {
+//            ViewBag.Title = "Create a User";
+//            if (Authenticate.IsAuthenticated(HttpContext))
+//                return View();
+//            else
+//                return RedirectToAction("Login", "User", new { returnUrl = UriHelper.GetDisplayUrl(HttpContext.Request) });
+//        }
 
-                return RedirectToAction(nameof(Index), "Home");
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Title = "Login";
-                ViewBag.Error = ex.Message;
-                return View(user);
-                throw;
-            }
-        }
+//        // POST: UserController/Create
+//        [HttpPost]
+//        [ValidateAntiForgeryToken]
+//        public ActionResult Create(User user, bool rollback = false)
+//        {
+//            try
+//            {
+//                int result = UserManager.Insert(user, rollback);
+//                return RedirectToAction(nameof(Index));
+//            }
+//            catch (Exception ex)
+//            {
+//                ViewBag.Title = "Create a User";
+//                ViewBag.Error = ex.Message;
+//                return View(user);
+//            }
+//        }
 
-        // GET: UserController
-        public ActionResult Index()
-        {
-            return View();
-        }
+//        // GET: UserController/Edit/5
+//        public ActionResult Edit(int id)
+//        {
+//            var item = UserManager.LoadById(id);
+//            ViewBag.Title = "Edit " + item.FirstName + " " + item.LastName;
+//            if (Authenticate.IsAuthenticated(HttpContext))
+//                return View(item);
+//            else
+//                return RedirectToAction("Login", "User", new { returnUrl = UriHelper.GetDisplayUrl(HttpContext.Request) });
+//        }
 
-        // GET: UserController/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
+//        // POST: UserController/Edit/5
+//        [HttpPost]
+//        [ValidateAntiForgeryToken]
+//        public ActionResult Edit(int id, Customer customer, bool rollback = false)
+//        {
+//            try
+//            {
+//                int result = CustomerManager.Update(customer, rollback);
+//                return RedirectToAction(nameof(Index));
+//            }
+//            catch (Exception ex)
+//            {
+//                var item = UserManager.LoadById(id);
+//                ViewBag.Title = "Edit " + item.FirstName + " " + item.LastName;
+//                ViewBag.Error = ex.Message;
+//                return View(customer);
+//            }
+//        }
 
-        // GET: UserController/Create
-        public ActionResult Create()
-        {
-            return View();
-        }
-
-        // POST: UserController/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: UserController/Edit/5
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
-
-        // POST: UserController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: UserController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: UserController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-    }
-}
+//        public ActionResult Seed()
+//        {
+//            UserManager.Seed();
+//            ViewBag.Title = "Seed";
+//            return View();
+//        }
+//    }
+//}
