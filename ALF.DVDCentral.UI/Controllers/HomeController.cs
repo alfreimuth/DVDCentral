@@ -15,11 +15,13 @@ namespace ALF.DVDCentral.UI.Controllers
 
         public IActionResult Index()
         {
+            ViewBag.Title = "DVDCentral Home Page";
             return View();
         }
 
         public IActionResult Privacy()
         {
+            ViewBag.Title = "DVDCentral Privacy Page";
             return View();
         }
 
