@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "ALF.DVDCentral.sln",
+    "projects": [
+      "ALF.DVDCentral.BL.Models.Test\\ALF.DVDCentral.BL.Models.Test.csproj",
+      "ALF.DVDCentral.BL.Models\\ALF.DVDCentral.BL.Models.csproj",
+      "ALF.DVDCentral.MigrationHandler\\ALF.DVDCentral.MigrationHandler.csproj",
+      "ALF.DVDCentral.PL.Test\\ALF.DVDCentral.PL.Test.csproj",
+      "ALF.DVDCentral.PL\\ALF.DVDCentral.PL.csproj"
+    ]
+  }
+}
