@@ -17,6 +17,8 @@ namespace ALF.DVDCentral.UIConsole
         public override void OnSend(string user, string message)
         {
             Console.WriteLine($"{user}: {message}");
+            User = user;
+            Message = message;
         }
     }
 }
