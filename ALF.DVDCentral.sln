@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.WPFUI", "ALF
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.WinFormUI", "ALF.DVDCentral.WinFormUI\ALF.DVDCentral.WinFormUI.csproj", "{9EF23E6E-7B0F-461C-ACBD-425AB10E1EEA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.MAUI", "ALF.DVDCentral.MAUI\ALF.DVDCentral.MAUI.csproj", "{30643CA4-7F29-4BF5-930D-C9A41A65BBB3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,11 @@ Global
 		{9EF23E6E-7B0F-461C-ACBD-425AB10E1EEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9EF23E6E-7B0F-461C-ACBD-425AB10E1EEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9EF23E6E-7B0F-461C-ACBD-425AB10E1EEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{30643CA4-7F29-4BF5-930D-C9A41A65BBB3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30643CA4-7F29-4BF5-930D-C9A41A65BBB3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30643CA4-7F29-4BF5-930D-C9A41A65BBB3}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{30643CA4-7F29-4BF5-930D-C9A41A65BBB3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30643CA4-7F29-4BF5-930D-C9A41A65BBB3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
