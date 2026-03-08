@@ -1,6 +1,6 @@
 **********************
 PowerShell transcript start
-Start time: 20260308070426
+Start time: 20260308142857
 Username: MSI\FVTCH
 RunAs User: MSI\FVTCH
 Configuration Name: 
@@ -17,45 +17,49 @@ PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-07:04:28: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Project-04)
-Removed 3274 of 3104 files [499.1 MB of 477.5 MB (465.2 MB/s)                                                      ]
+14:29:02: Closing Visual Studio
+14:29:06: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Project-04)
+Removed 4985 of 4939 files [898.1 MB of 901.7 MB (640.3 MB/s)                                                      ]
   Story: 436 - Project #4 - Add UWP UI Project - Closed
   Story: 440 - Project #4 - Add SignalR Clients - Closed
   Story: 445 - Project #4 - Add SignalR Hub - API Project - Closed
-07:04:34: DVDCentral Project (DVDCentral\Project-04) : Stories: 3 Tasks: 9
-07:04:35: Commits between 02/22/2026 07:04:34 and 03/09/2026 07:04:34 : 5
+14:29:14: DVDCentral Project (DVDCentral\Project-04) : Stories: 3 Tasks: 9
+14:29:15: Commits between 02/22/2026 14:29:14 and 03/09/2026 14:29:14 : 7
 Total Adds Total Deletes Committer             Total Edits
 ---------- ------------- ---------             -----------
+      1.00          0.00 Foote, Brian                 0.00
+      0.00          0.00 Foote, Brian D               1.00
      57.00          2.00 Freimuth, Alexander L       20.00
-07:04:35: Checking for Instructor Test project...
+14:29:15: Checking for Instructor Test project...
 Cloning into 'DVDCentral-Instructor'...
-07:04:41: Project-04-UnitTests was not found.
-07:04:41: Deleting DVDCentral-Instructor folder...
-07:04:45: Building ALF.DVDCentral.API.Test         : Succeeded in 4.11 seconds.
-07:04:49: Building ALF.DVDCentral.BL.Models.Test   : Succeeded in 3.84 seconds.
-07:04:53: Building ALF.DVDCentral.BL.Test          : Succeeded in 3.91 seconds.
-07:05:00: Building ALF.DVDCentral.MigrationHandler : Succeeded in 6.35 seconds.
-07:05:05: Building ALF.DVDCentral.PL.Test          : Succeeded in 4.79 seconds.
-07:05:17: Building ALF.DVDCentral.UI               : Succeeded in 12.76 seconds.
-07:05:23: Building ALF.DVDCentral.UIConsole        : Succeeded in 5.5 seconds.
-07:05:23: Deleting Database (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
-07:05:29: Publishing Database (CodeFirst) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
-07:05:43: Test Project Detected: ALF.DVDCentral.API.Test
-07:06:02: Unit test results for ALF.DVDCentral.API.Test:            Passed: 10 Failed: 0
-07:06:02: Test Project Detected: ALF.DVDCentral.BL.Models.Test
-07:06:09: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
-07:06:09: Test Project Detected: ALF.DVDCentral.BL.Test
-07:06:19: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 46 Failed: 0
-07:06:19: Test Project Detected: ALF.DVDCentral.PL.Test
-07:06:24: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 43 Failed: 0
-07:06:24: Test Project Detected: ALF.DVDCentral.UI.Test
-07:06:34: Unit test results for ALF.DVDCentral.UI.Test:             Passed: 0 Failed: 1
-Summary from Copilot: Test failure: The unit test IndexTests threw System.MissingMethodException. The test runner tried to instantiate ALF.DVDCentral.UI.Controllers.MovieController but could not because the controller has no parameterless constructor. Likely cause: the controller requires constructor dependencies; fix by adding a parameterless constructor, supplying/mocking required dependencies in the test, or using the app's DI/factory to create the controller.
-07:06:38: No work item found with the title ALF.DVDCentral.UI.Test : Controllers : IndexTests : Project-04.
-07:06:38: Creating Bug...ALF.DVDCentral.UI.Test : Controllers : IndexTests : Project-04
-07:06:39: Adding attachment utAllUnitTests.cs to Work Item ID: 495
-07:06:40: Attachment added successfully.
+14:29:31: Project-04-UnitTests was not found.
+14:29:31: Deleting DVDCentral-Instructor folder...
+14:29:38: Building ALF.DVDCentral.API.Test         : Succeeded in 6.08 seconds.
+14:29:41: Building ALF.DVDCentral.BL.Models.Test   : Succeeded in 3.64 seconds.
+14:29:45: Building ALF.DVDCentral.BL.Test          : Succeeded in 3.66 seconds.
+14:29:54: Building ALF.DVDCentral.MigrationHandler : Succeeded in 8.46 seconds.
+14:29:56: Building ALF.DVDCentral.PL.Test          : Succeeded in 2.52 seconds.
+14:30:06: Building ALF.DVDCentral.UI               : Succeeded in 10.07 seconds.
+14:30:11: Building ALF.DVDCentral.UIConsole        : Succeeded in 4.89 seconds.
+14:30:17: Building ALF.DVDCentral.WinFormUI        : Succeeded in 5.94 seconds.
+14:30:25: Building ALF.DVDCentral.WPFUI            : Succeeded in 7.46 seconds.
+14:30:25: Deleting Database (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+14:30:34: Publishing Database (CodeFirst) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+14:30:42: Test Project Detected: ALF.DVDCentral.API.Test
+14:30:58: Unit test results for ALF.DVDCentral.API.Test:            Passed: 10 Failed: 0
+14:30:58: Test Project Detected: ALF.DVDCentral.BL.Models.Test
+14:31:03: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
+14:31:03: Test Project Detected: ALF.DVDCentral.BL.Test
+14:31:13: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 46 Failed: 0
+14:31:13: Test Project Detected: ALF.DVDCentral.PL.Test
+14:31:19: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 43 Failed: 0
+14:31:19: Test Project Detected: ALF.DVDCentral.UI.Test
+14:31:28: Unit test results for ALF.DVDCentral.UI.Test:             Passed: 0 Failed: 1
+Summary from Copilot: A unit test failed: ALF.DVDCentral.UI.Test.utAllUnitTests.IndexTests.IndexTests threw a System.MissingMethodException. The test runner tried to dynamically construct ALF.DVDCentral.UI.Controllers.MovieController but could not because the controller has no parameterless constructor. Likely cause: the controller requires constructor parameters (dependencies) and the test/framework attempted reflection-based instantiation. Fixes: add a parameterless constructor, supply/mock the required dependencies in the test, or configure the test runner/DI to construct the controller.
+14:31:34: Work Item Found: ID = 495, Title = ALF.DVDCentral.UI.Test : Controllers : IndexTests : Project-04
+14:31:35: Adding attachment utAllUnitTests.cs to Work Item ID: 495
+14:31:36: Attachment added successfully.
 **********************
 PowerShell transcript end
-End time: 20260308070640
+End time: 20260308143136
 **********************
