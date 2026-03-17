@@ -19,8 +19,8 @@ namespace ALF.DVDCentral.PL.Test
     [TestClass]
     public class utTableStructure
     {
-        string connstrlocal = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ALF.DVDCentral.DB;Integrated Security=True";
-        //string connstrlocal = "Server=server-101521252-500211023.database.windows.net;Database=declarationdb;User ID=500211023db; Password=Test123!";
+        //string connstrlocal = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ALF.DVDCentral.DB;Integrated Security=True";
+        string connstrlocal = "Server=server-101521252-500211023.database.windows.net;Database=declarationdb;User ID=500211023db; Password=Test123!";
 
         const string tableStructure = "DVDCentralV2";
 
