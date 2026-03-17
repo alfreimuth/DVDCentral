@@ -1,4 +1,4 @@
-﻿
+﻿using ALF.DVDCentral.API.Helpers;
 
 namespace ALF.DVDCentral.API.Controllers
 {
@@ -48,6 +48,7 @@ namespace ALF.DVDCentral.API.Controllers
             }
         }
 
+        [Authorize]
         [HttpPost("{rollback?}")]
         public async Task<ActionResult> Post([FromBody] T entity, bool rollback = false)
         {
@@ -63,6 +64,7 @@ namespace ALF.DVDCentral.API.Controllers
             }
         }
 
+        [Authorize]
         [HttpPut("{id}/{rollback?}")]
         public async Task<ActionResult> Put(Guid id, [FromBody] T entity, bool rollback = false)
         {
@@ -82,6 +84,7 @@ namespace ALF.DVDCentral.API.Controllers
             }
         }
 
+        [Authorize]
         [HttpDelete("{id}/{rollback?}")]
         public async Task<ActionResult> Delete(Guid id, bool rollback = false)
         {

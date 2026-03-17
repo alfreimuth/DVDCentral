@@ -8,4 +8,10 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ALF.DVDCentral.BL.Models\ALF.DVDCentral.BL.Models.csproj" />
+    <ProjectReference Include="..\ALF.DVDCentral.BL\ALF.DVDCentral.BL.csproj" />
+    <ProjectReference Include="..\FVTC.Utility\FVTC.Utility.csproj" />
+  </ItemGroup>
+
 </Project>
