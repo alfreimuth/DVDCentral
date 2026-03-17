@@ -3,6 +3,8 @@ using Microsoft.Extensions.Hosting;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.Diagnostics;
+using System.Net;
+using System.Net.Http.Headers;
 using System.Reflection;
 
 namespace ALF.DVDCentral.API.Test
@@ -34,6 +36,7 @@ namespace ALF.DVDCentral.API.Test
         {
             try
             {
+                AttachToken();
                 dynamic items;
                 Debug.Write($"Testing Load of {typeof(T).Name}: ");
                 var response = await client.GetStringAsync(typeof(T).Name);
@@ -49,9 +52,39 @@ namespace ALF.DVDCentral.API.Test
             }
         }
 
+        private void AttachToken()
+        {
+            try
+            {
+                Dictionary<string, string> item = new Dictionary<string, string>();
+                item.Add("userid", "bfoote");
+                item.Add("password", "maple");
+                string serializedObject = JsonConvert.SerializeObject(item);
+                var content = new StringContent(serializedObject);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+                HttpResponseMessage authResponse = client.PostAsync("user/authenticate", content).Result;
+
+                string result = authResponse.Content.ReadAsStringAsync().Result;
+                Dictionary<string, string> authResults = JsonConvert.DeserializeObject<Dictionary<string, string>>(result);
+
+                if (HttpStatusCode.BadRequest == authResponse.StatusCode)
+                {
+                    throw new Exception("Authentication Failed");
+                }
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authResults["token"]);
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
         //[TestMethod]
         public async Task DeleteTestAsync<T>(Func<T, bool> filter)
         {
+            AttachToken();
 
             Guid id = await GetId<T>(filter);
 
@@ -71,6 +104,7 @@ namespace ALF.DVDCentral.API.Test
         {
             try
             {
+                AttachToken();
                 var response = await client.GetStringAsync(typeof(T).Name);
                 dynamic items = (JArray)JsonConvert.DeserializeObject(response)!;
                 List<T> values = items.ToObject<List<T>>();
@@ -87,6 +121,7 @@ namespace ALF.DVDCentral.API.Test
         //[TestMethod]
         public async Task InsertTestAsync<T>(T item)
         {
+            AttachToken();
             bool rollback = true;
             string serializedObject = JsonConvert.SerializeObject(item);
             var content = new StringContent(serializedObject);
@@ -101,6 +136,7 @@ namespace ALF.DVDCentral.API.Test
         //[TestMethod]
         public async Task UpdateTestAsync<T>(Func<T, bool> filter, T item)
         {
+            AttachToken();
             var response1 = await client.GetStringAsync(typeof(T).Name);
             dynamic items = (JArray)JsonConvert.DeserializeObject(response1)!;
             List<T> values = items.ToObject<List<T>>();
