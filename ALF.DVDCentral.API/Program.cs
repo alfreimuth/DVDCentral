@@ -3,12 +3,17 @@ using ALF.DVDCentral.API.Services;
 using ALF.DVDCentral.API.Hubs;
 using Microsoft.Extensions.Configuration;
 using Serilog;
+using FVTC.Utility;
 
 public class Program
 {
     private static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        string? connectionString = KeyVaultClient.GetSecret("DVDCentralConnection").Result;
+        if(connectionString == null) 
+            connectionString = builder.Configuration.GetConnectionString("DVDCentralConnection");
 
         // Add services to the container.
         builder.Services.AddDbContextPool<DVDCentralEntities>(options =>
