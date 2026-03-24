@@ -21,6 +21,10 @@ namespace ALF.DVDCentral.API.Controllers
             this.manager = (U)Activator.CreateInstance(typeof(U), options, logger)!;
         }
 
+        /// <summary>
+        /// Get the list of entities
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<T>>> Get()
         {
@@ -35,6 +39,11 @@ namespace ALF.DVDCentral.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Get a single entity of type <typeparamref name="T"/> by id 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpGet("{id}")]
         public async Task<ActionResult<T>> Get(Guid id)
         {
@@ -48,6 +57,12 @@ namespace ALF.DVDCentral.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Inserts a new entity of type <typeparamref name="T"/> into the data store. 
+        /// </summary>
+        /// <param name="entity">Entity to insert</param>
+        /// <param name="rollback">Should I rollback?</param>
+        /// <returns>Returns the id of the new entity.</returns>
         [Authorize]
         [HttpPost("{rollback?}")]
         public async Task<ActionResult> Post([FromBody] T entity, bool rollback = false)
@@ -63,7 +78,14 @@ namespace ALF.DVDCentral.API.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
-
+        
+        /// <summary>
+        /// Edits an existing entity of type <typeparamref name="T"/> in the data store.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="entity"></param>
+        /// <param name="rollback"></param>
+        /// <returns></returns>
         [Authorize]
         [HttpPut("{id}/{rollback?}")]
         public async Task<ActionResult> Put(Guid id, [FromBody] T entity, bool rollback = false)
@@ -84,6 +106,12 @@ namespace ALF.DVDCentral.API.Controllers
             }
         }
 
+        /// <summary>
+        /// Deletes an existing entity of type <typeparamref name="T"/> in the data store.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="rollback"></param>
+        /// <returns></returns>
         [Authorize]
         [HttpDelete("{id}/{rollback?}")]
         public async Task<ActionResult> Delete(Guid id, bool rollback = false)
