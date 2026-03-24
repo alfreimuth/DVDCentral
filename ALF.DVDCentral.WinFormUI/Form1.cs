@@ -56,6 +56,7 @@ namespace ALF.DVDCentral.WinFormUI
             string user = "Alex_F.WinFormUI";
             LunchItem mainDish = mainDishes[whichMainDish];
             string hubAddress = "https://fvtcdp.azurewebsites.net/BingoHub";
+            hubAddress = "https://dvdcentralapi-500211023.azurewebsites.net/DVDCentralHub";
             //hubAddress = "https://localhost:7156/dvdcentralhub";
 
             var signalRClient = new SignalRClient(hubAddress);

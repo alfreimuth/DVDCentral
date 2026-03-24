@@ -19,7 +19,7 @@ internal class Program
 
         string hubAddress = "https://fvtcdp.azurewebsites.net/BingoHub";
         //hubAddress = "https://localhost:7156/dvdcentralhub";
-
+         hubAddress = "https://dvdcentralapi-500211023.azurewebsites.net/DVDCentralHub";
 
         try
         {
