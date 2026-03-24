@@ -35,6 +35,7 @@ namespace FVTC.Utility.Reporting
 
                 for (int i = 0; i < data.GetLength(0); i++)
                 {
+                    ws.Column(i + 1).AdjustToContents();
                     for (int j = 0; j < data.GetLength(1); j++)
                     {
                         // Excel

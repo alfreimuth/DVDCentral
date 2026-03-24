@@ -10,7 +10,7 @@ namespace ALF.DVDCentral.BL.Test
         [TestMethod]
         public async Task ExportDataTest()
         {
-            var entities = await new MovieManager(options, logger).LoadAsync();
+            var entities = await new CustomerManager(options, logger).LoadAsync();
             string[] columns = { "FirstName", "LastName", "Address", "City"};
             var data = CustomerManager.ConvertData(entities, columns);
             Excel.ExportToExcel(data, "Customers.xlsx");
