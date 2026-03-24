@@ -1,4 +1,5 @@
 ﻿using ALF.DVDCentral.PL.Entities;
+using FVTC.Utility.Reporting;
 using Microsoft.Extensions.Options;
 
 namespace ALF.DVDCentral.BL.Test
@@ -6,6 +7,17 @@ namespace ALF.DVDCentral.BL.Test
     [TestClass]
     public class utMovie : utBase<tblMovie>
     {
+
+        [TestMethod]
+        public async Task ExportDataTest()
+        {
+            var entities = await new MovieManager(options, logger).LoadAsync();
+            string[] columns = {"Title", "DirectorFullName", "RatingDescription", "FormatDescription", "Cost", "InStkQty"};
+            var data = MovieManager.ConvertData(entities, columns);
+            Excel.ExportToExcel(data, "Movies.xlsx");
+
+            //Excel.ExportToExcel(movies, "Movies.xlsx");
+        }
 
         [TestMethod]
         public async Task LoadTest()

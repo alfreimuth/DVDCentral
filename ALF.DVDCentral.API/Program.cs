@@ -3,12 +3,20 @@ using ALF.DVDCentral.API.Services;
 using ALF.DVDCentral.API.Hubs;
 using Microsoft.Extensions.Configuration;
 using Serilog;
+using FVTC.Utility;
+using System.Reflection;
+using Microsoft.OpenApi;
 
 public class Program
 {
     private static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        string? connectionString = KeyVaultClient.GetSecret("Connection-String-Prod").Result;
+        string info = "Connection string retrieved from Key Vault: " + (connectionString != null ? "Yes" : "No");
+        if (connectionString == null)
+            connectionString = builder.Configuration.GetConnectionString("DVDCentralConnection");
 
         // Add services to the container.
         builder.Services.AddDbContextPool<DVDCentralEntities>(options =>
@@ -31,7 +39,32 @@ public class Program
         builder.Services.AddControllers();
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+        builder.Services.AddSwaggerGen(c =>
+        {
+            c.SwaggerDoc("v1", new OpenApiInfo
+            {
+                Version = "v1",
+                Title = "DVDCentral API",
+                Description = "An ASP.NET Core Web API for managing a DVD collection.",
+                TermsOfService = new Uri("https://example.com/terms"),
+                Contact = new OpenApiContact
+                {
+                    Name = "Your Name",
+                    Email = "500211023@fvtc.edu",
+                    Url = new Uri("https://example.com/contact")
+                },
+                License = new OpenApiLicense
+                {
+                    Name = "Use under MIT",
+                    Url = new Uri("https://opensource.org/licenses/MIT")
+                }
+            });
+
+            // API Documentation
+            var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+            var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+            c.IncludeXmlComments(xmlPath);
+        });
 
         var configSettings = new ConfigurationBuilder()
           .AddJsonFile("appsettings.json")
@@ -52,9 +85,10 @@ public class Program
         var app = builder.Build();
 
         app.Logger.LogInformation("Starting DVDCentral API...");
+        app.Logger.LogWarning(info);
 
         // Configure the HTTP request pipeline.
-        if (app.Environment.IsDevelopment())
+        if (app.Environment.IsDevelopment() || true)
         {
             app.UseSwagger();
             app.UseSwaggerUI();
