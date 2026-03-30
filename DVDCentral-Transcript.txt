@@ -1,15 +1,15 @@
 **********************
 PowerShell transcript start
-Start time: 20260308142857
+Start time: 20260329190352
 Username: MSI\FVTCH
 RunAs User: MSI\FVTCH
 Configuration Name: 
 Machine: MSI (Microsoft Windows NT 10.0.26200.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -noexit -command try { . "c:\Users\FVTCH\AppData\Local\Programs\Microsoft VS Code\61b3d0ab13\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
-Process ID: 16092
-PSVersion: 7.5.4
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -noexit -command try { . "c:\Users\FVTCH\AppData\Local\Programs\Microsoft VS Code\cfbea10c5f\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 47752
+PSVersion: 7.5.5
 PSEdition: Core
-GitCommitId: 7.5.4
+GitCommitId: 7.5.5
 OS: Microsoft Windows 10.0.26200
 Platform: Win32NT
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
@@ -17,49 +17,2263 @@ PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-14:29:02: Closing Visual Studio
-14:29:06: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Project-04)
-Removed 4985 of 4939 files [898.1 MB of 901.7 MB (640.3 MB/s)                                                      ]
-  Story: 436 - Project #4 - Add UWP UI Project - Closed
-  Story: 440 - Project #4 - Add SignalR Clients - Closed
-  Story: 445 - Project #4 - Add SignalR Hub - API Project - Closed
-14:29:14: DVDCentral Project (DVDCentral\Project-04) : Stories: 3 Tasks: 9
-14:29:15: Commits between 02/22/2026 14:29:14 and 03/09/2026 14:29:14 : 7
-Total Adds Total Deletes Committer             Total Edits
----------- ------------- ---------             -----------
-      1.00          0.00 Foote, Brian                 0.00
-      0.00          0.00 Foote, Brian D               1.00
-     57.00          2.00 Freimuth, Alexander L       20.00
-14:29:15: Checking for Instructor Test project...
+19:03:56: Cloning https://alfreimuth.visualstudio.com/DVDCentral/_git/DVDCentral (Project-05)
+Removed 6175 of 6052 files [1.107 GB of 1.100 GB (404.3 MB/s)                                                      ]
+  Story: 451 - Project #5 - Add Reporting Application - New
+  Story: 470 - Project #5 - Add XML Documentation - New
+  Story: 478 - Project #5 - Add Blazor Application - New
+  Story: 490 - Project #5 - Implement PowerBI Reporting - New
+  Story: 496 - Add Details Page - WPFUI - New
+  Story: 497 - Add KeyVault Access to API - New
+  Story: 498 - Add DVDCentral Details Page - MAUI - New
+19:04:02: DVDCentral Project (DVDCentral\Project-05) : Stories: 7 Tasks: 18
+19:04:02: Commits between 03/15/2026 19:04:02 and 03/30/2026 19:04:02 : 10
+Committer          Total Edits Total Deletes Total Adds
+---------          ----------- ------------- ----------
+Alexander Freimuth       31.00          0.00      17.00
+19:04:02: Checking for Instructor Test project...
 Cloning into 'DVDCentral-Instructor'...
-14:29:31: Project-04-UnitTests was not found.
-14:29:31: Deleting DVDCentral-Instructor folder...
-14:29:38: Building ALF.DVDCentral.API.Test         : Succeeded in 6.08 seconds.
-14:29:41: Building ALF.DVDCentral.BL.Models.Test   : Succeeded in 3.64 seconds.
-14:29:45: Building ALF.DVDCentral.BL.Test          : Succeeded in 3.66 seconds.
-14:29:54: Building ALF.DVDCentral.MigrationHandler : Succeeded in 8.46 seconds.
-14:29:56: Building ALF.DVDCentral.PL.Test          : Succeeded in 2.52 seconds.
-14:30:06: Building ALF.DVDCentral.UI               : Succeeded in 10.07 seconds.
-14:30:11: Building ALF.DVDCentral.UIConsole        : Succeeded in 4.89 seconds.
-14:30:17: Building ALF.DVDCentral.WinFormUI        : Succeeded in 5.94 seconds.
-14:30:25: Building ALF.DVDCentral.WPFUI            : Succeeded in 7.46 seconds.
-14:30:25: Deleting Database (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
-14:30:34: Publishing Database (CodeFirst) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
-14:30:42: Test Project Detected: ALF.DVDCentral.API.Test
-14:30:58: Unit test results for ALF.DVDCentral.API.Test:            Passed: 10 Failed: 0
-14:30:58: Test Project Detected: ALF.DVDCentral.BL.Models.Test
-14:31:03: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
-14:31:03: Test Project Detected: ALF.DVDCentral.BL.Test
-14:31:13: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 46 Failed: 0
-14:31:13: Test Project Detected: ALF.DVDCentral.PL.Test
-14:31:19: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 43 Failed: 0
-14:31:19: Test Project Detected: ALF.DVDCentral.UI.Test
-14:31:28: Unit test results for ALF.DVDCentral.UI.Test:             Passed: 0 Failed: 1
-Summary from Copilot: A unit test failed: ALF.DVDCentral.UI.Test.utAllUnitTests.IndexTests.IndexTests threw a System.MissingMethodException. The test runner tried to dynamically construct ALF.DVDCentral.UI.Controllers.MovieController but could not because the controller has no parameterless constructor. Likely cause: the controller requires constructor parameters (dependencies) and the test/framework attempted reflection-based instantiation. Fixes: add a parameterless constructor, supply/mock the required dependencies in the test, or configure the test runner/DI to construct the controller.
-14:31:34: Work Item Found: ID = 495, Title = ALF.DVDCentral.UI.Test : Controllers : IndexTests : Project-04
-14:31:35: Adding attachment utAllUnitTests.cs to Work Item ID: 495
-14:31:36: Attachment added successfully.
+19:04:07: Project-05-UnitTests was not found.
+19:04:07: Deleting DVDCentral-Instructor folder...
+19:04:11: Building ALF.DVDCentral.API.Test:                         Succeeded in 3.7 seconds.
+19:04:15: Building ALF.DVDCentral.BL.Models.Test:                   Succeeded in 3.62 seconds.
+19:04:18: Building ALF.DVDCentral.BL.Test:                          Succeeded in 3.31 seconds.
+19:04:24: Building ALF.DVDCentral.MigrationHandler:                 Succeeded in 5.79 seconds.
+19:04:27: Building ALF.DVDCentral.PL.Test:                          Succeeded in 2.43 seconds.
+19:04:36: Building ALF.DVDCentral.UI:                               Succeeded in 9.5 seconds.
+19:04:41: Building ALF.DVDCentral.UIConsole:                        Succeeded in 4.92 seconds.
+19:04:47: Building ALF.DVDCentral.WinFormUI:                        Succeeded in 5.79 seconds.
+19:04:54: Building ALF.DVDCentral.WPFUI:                            Succeeded in 7.26 seconds.
+19:04:54: Deleting Database (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+19:05:01: Publishing Database (CodeFirst) to (localdb)\MSSQLLocalDB : ALF.DVDCentral.DB
+19:05:55: Unit test results for ALF.DVDCentral.API.Test:            Passed: 10 Failed: 0
+19:06:01: Unit test results for ALF.DVDCentral.BL.Models.Test:      Passed: 9 Failed: 0
+19:06:23: Unit test results for ALF.DVDCentral.BL.Test:             Passed: 48 Failed: 0
+19:06:31: Unit test results for ALF.DVDCentral.PL.Test:             Passed: 1 Failed: 42
+Summary from Copilot: Error summary
+- Exception: System.IO.FileNotFoundException thrown while creating an instance of ALF.DVDCentral.PL.Test.utOrder.
+- Cause: The test attempted to load appsettings.json but the file was not found at:
+  C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes
+- Add appsettings.json to the test project and set its Build Action to Content and Copy to Output Directory = Copy always (or Copy if newer).
+- Or change configuration loading to be optional: AddJsonFile("appsettings.json", optional: true).
+- Or provide required configuration values via environment variables or test-specific configuration (e.g., in the test setup).
+19:06:37: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05.
+19:06:37: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:06:38: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:06:38: Attachment added successfully.
+Summary from Copilot: Test failure: LoadRatingsTest could not create the test class instance (ALF.DVDCentral.PL.Test.utRating). Root cause: System.IO.FileNotFoundException — the configuration file appsettings.json is missing and is required. Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+19:06:44: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadRatingsTest : Project-05.
+19:06:44: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadRatingsTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:06:45: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:06:45: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test setup failed: UpdateTest could not create an instance of ALF.DVDCentral.PL.Test.utGenre.
+- Root cause: System.IO.FileNotFoundException — the configuration file "appsettings.json" was not found and is required.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes:
+- Add appsettings.json to the test project and set its "Copy to Output Directory" to "Copy always" or "Copy if newer".
+- Or make the file load optional in code (AddJsonFile("appsettings.json", optional: true)) or provide equivalent configuration for the test run.
+19:06:51: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:06:51: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:06:52: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:06:52: Attachment added successfully.
+Summary from Copilot: Failure running DeleteTest: the test runner could not create an instance of ALF.DVDCentral.PL.Test.utFormat because System.IO.FileNotFoundException: the required configuration file "appsettings.json" was not found. Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+19:06:56: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:06:56: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:06:57: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:06:57: Attachment added successfully.
+Summary from Copilot: Test failure: "InsertTest" could not instantiate ALF.DVDCentral.PL.Test.utGenre because a System.IO.FileNotFoundException was thrown — the required configuration file appsettings.json is missing (not optional). The test expected the file at:
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Fixes: add the appsettings.json to that output folder (or set it to "Copy to Output Directory"), or adjust the test to provide configuration programmatically.
+19:07:02: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:07:02: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:02: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:02: Attachment added successfully.
+Summary from Copilot: One-line summary:
+- The unit test class ALF.DVDCentral.PL.Test.utOrderItem failed to be created because appsettings.json was not found.
+
+Details:
+- Error: System.IO.FileNotFoundException
+- Message: "The configuration file 'appsettings.json' was not found and is not optional."
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+- Consequence: LoadOrderItemsTest could not instantiate the test class and failed to run.
+19:07:07: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadOrderItemsTest : Project-05.
+19:07:07: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadOrderItemsTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:07: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:08: Attachment added successfully.
+Summary from Copilot: Error summary
+- A test ("InsertTest") failed because the test class ALF.DVDCentral.PL.Test.utMovie could not be instantiated.
+- Root cause: System.IO.FileNotFoundException — the required configuration file appsettings.json was not found and is marked non-optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Recommended fixes
+- Ensure appsettings.json exists in the project and is copied to the output folder (set Build Action = Content and Copy to Output Directory = Always or PreserveNewest).
+- Or make the configuration file optional or provide defaults in code (ConfigureAppConfiguration .AddJsonFile("appsettings.json", optional: true)).
+- Or supply configuration via environment variables or test setup so the test doesn't rely on a missing file.
+19:07:13: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:07:13: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:14: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:14: Attachment added successfully.
+Summary from Copilot: Summary
+- Test "LoadMoviesTest" failed during test class instantiation (ALF.DVDCentral.PL.Test.utMovie).
+- Root cause: System.IO.FileNotFoundException — appsettings.json is missing and the code expects it as non-optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes
+- Add appsettings.json to the test project (if it’s required).
+- In the file properties set Build Action = Content and Copy to Output Directory = "Copy if newer" or "Always" so it appears in bin\Debug\net10.0.
+- Or change code to make the file optional: AddJsonFile("appsettings.json", optional: true) and provide defaults when missing.
+- Verify the test runner’s working directory and any relative paths used to load configuration.
+19:07:21: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadMoviesTest : Project-05.
+19:07:21: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadMoviesTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:22: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:22: Attachment added successfully.
+Summary from Copilot: - Test: UpdateTest failed during test-class instantiation (ALF.DVDCentral.PL.Test.utOrderItem).
+- Exception: System.IO.FileNotFoundException — the configuration file "appsettings.json" was not found and is required.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes: add the missing appsettings.json to the project (or set it to copy to output), or make configuration optional / supply a test configuration.
+19:07:27: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:07:27: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:28: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:28: Attachment added successfully.
+Summary from Copilot: - Test: DeleteTest failed during setup.
+- Cause: Could not create instance of ALF.DVDCentral.PL.Test.utGenre.
+- Exception: System.IO.FileNotFoundException — required configuration file 'appsettings.json' was not found and is not optional.
+- Expected location: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+19:07:32: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:07:32: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:32: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:33: Attachment added successfully.
+Summary from Copilot: LoadByIdTest failed to create the test class ALF.DVDCentral.PL.Test.utMovieGenre. Cause: System.IO.FileNotFoundException — required configuration file "appsettings.json" was not found (expected at C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json).
+19:07:37: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadByIdTest : Project-05.
+19:07:37: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadByIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:37: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:38: Attachment added successfully.
+Summary from Copilot: InsertTest failed to create an instance of ALF.DVDCentral.PL.Test.utOrder due to a System.IO.FileNotFoundException: the required configuration file appsettings.json was not found (expected at C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json).
+19:07:43: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:07:43: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:44: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:44: Attachment added successfully.
+Summary from Copilot: A test (InsertTest) failed because the test class ALF.DVDCentral.PL.Test.utMovieGenre could not be instantiated: System.IO.FileNotFoundException – appsettings.json was not found and is required. Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+19:07:48: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:07:48: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:48: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:48: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test "DeleteTest" failed because the test runner could not create an instance of ALF.DVDCentral.PL.Test.utDirector.
+- Root cause: System.IO.FileNotFoundException — the configuration file "appsettings.json" was not found at:
+  C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Quick fixes:
+- Add appsettings.json to the test project output (set its file property "Copy to Output Directory" to "Copy always" or "Copy if newer").
+- Or update your configuration builder to make appsettings.json optional or to provide a fallback configuration for tests.
+19:07:53: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:07:53: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:54: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:54: Attachment added successfully.
+Summary from Copilot: Summary:
+- Operation: InsertTest failed when creating instance of ALF.DVDCentral.PL.Test.utRating.
+- Error type: System.IO.FileNotFoundException.
+- Cause: The configuration file appsettings.json was required but missing.
+- Expected location: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes (brief):
+- Add/copy appsettings.json to that output folder or include it in the project with "Copy to output directory".
+- Make the configuration optional or provide an alternative configuration source during testing.
+19:07:58: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:07:58: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:07:58: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:07:59: Attachment added successfully.
+Summary from Copilot: A unit test (UpdateTest) failed to instantiate ALF.DVDCentral.PL.Test.utFormat because appsettings.json was missing. System.IO.FileNotFoundException: the file 'appsettings.json' was not found at C:\Projects\...\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+
+Likely fixes: add the appsettings.json to the test project's output folder or set its file property to "Copy if newer"/"Always" (or supply required configuration via test setup).
+19:08:04: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:08:04: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:04: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:05: Attachment added successfully.
+Summary from Copilot: Test failure: LoadMovieGenresTest could not create an instance of ALF.DVDCentral.PL.Test.utMovieGenre.
+
+Root cause: System.IO.FileNotFoundException — appsettings.json was not found at
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+
+Likely causes and quick fixes:
+- appsettings.json is missing from the test project — add it.
+- appsettings.json not marked as Content/Copy to Output Directory — set "Copy if newer" or "Copy always".
+- Test runner working directory differs — load configuration by explicit path or mock configuration in tests.
+19:08:09: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadMovieGenresTest : Project-05.
+19:08:09: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadMovieGenresTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:09: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:09: Attachment added successfully.
+Summary from Copilot: LoadIdTest failed to create an instance of ALF.DVDCentral.PL.Test.utCustomer. Exception: System.IO.FileNotFoundException — the required configuration file "appsettings.json" was not found and is not optional. Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes: add the appsettings.json to that output folder (or include it in the project with Copy to Output set), or make the configuration file optional/provide equivalent configuration.
+19:08:14: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05.
+19:08:14: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:14: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:14: Attachment added successfully.
+Summary from Copilot: Test failure: LoadByIdTest could not create an instance of ALF.DVDCentral.PL.Test.utMovie.
+
+Cause: System.IO.FileNotFoundException — the configuration file "appsettings.json" was not found and is not optional.
+
+Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Effect: test class instantiation failed. Likely fixes: add the appsettings.json to the test project/output (or set it to Copy to Output Directory) or make the configuration file optional.
+19:08:19: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadByIdTest : Project-05.
+19:08:19: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadByIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:19: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:20: Attachment added successfully.
+Summary from Copilot: Failure summary: The test "LoadIdTest" could not create an instance of ALF.DVDCentral.PL.Test.utFormat because appsettings.json was missing. Exception: System.IO.FileNotFoundException — expected file not found at
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+
+Suggested fixes: add the appsettings.json to the test project output (set "Copy to Output Directory"), or make configuration optional/handle missing file in code.
+19:08:26: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05.
+19:08:26: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:26: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:26: Attachment added successfully.
+Summary from Copilot: LoadIdTest failed because the test runner couldn't create an instance of ALF.DVDCentral.PL.Test.utDirector. A System.IO.FileNotFoundException was thrown: appsettings.json was not found at the expected path C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json. Likely fix: include the file in the test project's output (set "Copy to Output Directory") or make the configuration file optional.
+19:08:31: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05.
+19:08:31: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:31: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:32: Attachment added successfully.
+Summary from Copilot: Failure in test "DeleteTest": the test framework could not create an instance of ALF.DVDCentral.PL.Test.utOrderItem because a System.IO.FileNotFoundException was thrown — appsettings.json is missing (not optional). Expected path:
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested actions:
+- Add or copy appsettings.json to that output folder (or include it in the project with "Copy to Output Directory").
+- Or make the configuration file optional (AddJsonFile("appsettings.json", optional: true)).
+- Or adjust the test project’s working directory / configuration builder so it finds the correct settings file.
+19:08:36: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:08:36: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:36: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:37: Attachment added successfully.
+Summary from Copilot: A unit test (UpdateTest) failed because the test runner could not create the test class ALF.DVDCentral.PL.Test.utDirector. The underlying exception is System.IO.FileNotFoundException: the required configuration file appsettings.json was not found at the expected path:
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Quick fixes to try:
+- Add appsettings.json to the test project and set its "Copy to Output Directory" to "Copy if newer" or "Always".
+- Change configuration loading to make the file optional or provide defaults when missing.
+- Mock or inject configuration values in the test so the file is not required.
+19:08:43: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:08:43: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:43: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:43: Attachment added successfully.
+Summary from Copilot: Summary: The DeleteTest failed because the test class ALF.DVDCentral.PL.Test.utOrder could not be instantiated. A System.IO.FileNotFoundException was thrown: appsettings.json was not found at C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json. Likely fixes: include the appsettings.json in the test project (or set it to copy to output), make the file optional in the configuration loader, or correct the path used to load configuration.
+19:08:47: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:08:47: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:47: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:48: Attachment added successfully.
+Summary from Copilot: Test run failed for DeleteTest: the test class ALF.DVDCentral.PL.Test.utMovie could not be instantiated. Root cause: System.IO.FileNotFoundException — appsettings.json was not found and is required. Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+19:08:51: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:08:51: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:51: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:52: Attachment added successfully.
+Summary from Copilot: - Test "UpdateTest" failed to create instance of class ALF.DVDCentral.PL.Test.utCustomer.
+- Exception: System.IO.FileNotFoundException — the configuration file "appsettings.json" was not found and is not optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+19:08:57: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:08:57: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:08:57: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:08:58: Attachment added successfully.
+Summary from Copilot: LoadOrdersTest failed because the test runner could not create an instance of ALF.DVDCentral.PL.Test.utOrder. The underlying error is a System.IO.FileNotFoundException: the required configuration file "appsettings.json" was not found at C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json. 
+
+Fixes: add the appsettings.json to the test project's output (Copy to Output Directory) or make the configuration optional.
+19:09:03: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadOrdersTest : Project-05.
+19:09:03: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadOrdersTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:03: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:03: Attachment added successfully.
+Summary from Copilot: Summary:
+- Failure: could not create instance of ALF.DVDCentral.PL.Test.utOrderItem.
+- Exception: System.IO.FileNotFoundException — appsettings.json was not found and is not optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Likely causes:
+- appsettings.json is missing from the test project's output folder.
+- The file was not included in the project or not configured to be copied to output.
+
+Suggested fixes:
+- Add appsettings.json to the test project (or to solution) and set its file property "Copy to Output Directory" to "Copy always" or "Copy if newer".
+- Or change the configuration code to make appsettings.json optional: AddJsonFile("appsettings.json", optional: true).
+- Or adjust the test setup to provide required configuration values programmatically or set the working directory so the file can be found.
+19:09:07: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:09:07: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:08: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:08: Attachment added successfully.
+Summary from Copilot: What happened
+- A test class failed to be instantiated: UpdateTest could not create ALF.DVDCentral.PL.Test.utOrder.
+- Root cause: System.IO.FileNotFoundException — the configuration file appsettings.json was required but not found.
+
+Details
+- Exception: System.IO.FileNotFoundException
+- Message: "The configuration file 'appsettings.json' was not found and is not optional."
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes
+- Add an appsettings.json to the test project and set its "Copy to Output Directory" to "Copy if newer" or "Always".
+- Or change configuration loading to allow an optional file: AddJsonFile("appsettings.json", optional: true).
+- Alternatively ensure the test runner’s working directory contains the config or supply required settings via environment variables or test setup.
+19:09:14: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:09:14: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:14: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:15: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test LoadGenresTest failed to instantiate ALF.DVDCentral.PL.Test.utGenre.
+- Root cause: System.IO.FileNotFoundException — the required configuration file appsettings.json was not found.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+- The file is required (not optional), so the configuration builder throws and the test class cannot be created.
+
+Quick remedies:
+- Add appsettings.json to the test project and set "Copy to Output Directory" to "Always" or "Copy if newer", or
+- Make the configuration file optional in your ConfigurationBuilder, or
+- Provide the required IConfiguration in the test setup/mocks.
+19:09:23: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadGenresTest : Project-05.
+19:09:23: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadGenresTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:23: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:23: Attachment added successfully.
+Summary from Copilot: Failure creating a test instance. The InsertTest could not create an instance of class ALF.DVDCentral.PL.Test.utFormat because a System.IO.FileNotFoundException was thrown: the configuration file appsettings.json was not found and is not optional. The test expected the file at:
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Likely fixes: add or copy appsettings.json to the test output folder, mark the file optional in configuration loading, or adjust the test/project to provide required configuration.
+19:09:28: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:09:28: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:28: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:28: Attachment added successfully.
+Summary from Copilot: Summary:
+- A test class instance creation failed: ALF.DVDCentral.PL.Test.utMovie could not be instantiated.
+- Exception: System.IO.FileNotFoundException — the configuration file "appsettings.json" was not found and is not optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+- Impact: the test setup aborted because required configuration was missing.
+
+Possible fixes:
+- Add appsettings.json to the test project and set "Copy to Output Directory" = "Copy always" or "Copy if newer".
+- Make the configuration file optional in code (e.g., IConfigurationBuilder.AddJsonFile(..., optional: true)).
+- Ensure the test runs with the correct working directory or adjust the path used to load configuration.
+19:09:33: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:09:33: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:33: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:33: Attachment added successfully.
+Summary from Copilot: Summary
+- Test failure: LoadFormatsTest could not create instance of ALF.DVDCentral.PL.Test.utFormat.
+- Root cause: System.IO.FileNotFoundException — appsettings.json was not found and is required.
+- Expected missing file path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes
+- Add an appsettings.json to the test project (or solution) and ensure it is copied to output:
+  - In the file's properties set "Copy to Output Directory" = "Copy always" or "Copy if newer".
+- Or make loading optional in code:
+  - Use AddJsonFile("appsettings.json", optional: true) (or equivalent) when building configuration for tests.
+- Or set the test working directory / configuration to point to a location that contains appsettings.json.
+- For CI/automation, include a minimal appsettings.json in the repository or supply configuration via environment variables to avoid dependency on a physical file.
+19:09:39: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadFormatsTest : Project-05.
+19:09:39: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadFormatsTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:40: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:40: Attachment added successfully.
+Summary from Copilot: Summary: The DeleteTest failed because the test runner could not create an instance of ALF.DVDCentral.PL.Test.utCustomer. Root cause: System.IO.FileNotFoundException — appsettings.json is missing. Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json.
+
+Suggested quick fixes:
+- Add appsettings.json to the test project and set "Copy to Output Directory" to "Copy always" or "Copy if newer".
+- Or make the configuration file optional in your ConfigurationBuilder, or provide required configuration via environment variables or test setup.
+19:09:44: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:09:44: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:44: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:44: Attachment added successfully.
+Summary from Copilot: A unit test ("InsertTest") failed to create the test class ALF.DVDCentral.PL.Test.utCustomer. Cause: System.IO.FileNotFoundException — the required configuration file appsettings.json was not found at:
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Action: add the file to the project or ensure it’s copied to the output folder (or make the configuration optional).
+19:09:49: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:09:49: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:49: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:49: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test initialization failed: UpdateTest could not create an instance of ALF.DVDCentral.PL.Test.utRating.
+- Root cause: System.IO.FileNotFoundException — required configuration file appsettings.json was not found.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+- The file is required (not optional).
+
+Suggested fixes:
+- Add appsettings.json to the test project and set "Copy to Output Directory" to "Copy always" or "Copy if newer".
+- Or make the configuration optional or provide alternative configuration loading in the test setup.
+19:09:54: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05.
+19:09:54: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : UpdateTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:09:55: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:09:55: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test LoadDirectorsTest failed because the test class ALF.DVDCentral.PL.Test.utDirector could not be instantiated.
+- Root cause: System.IO.FileNotFoundException — appsettings.json was not found at the expected path:
+  C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes:
+- Add appsettings.json to the test project and set "Copy to Output Directory" to "Copy always" or "Copy if newer".
+- Or make the configuration file optional in code (e.g., ConfigurationBuilder.AddJsonFile("appsettings.json", optional: true)).
+19:10:00: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadDirectorsTest : Project-05.
+19:10:00: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadDirectorsTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:10:00: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:10:00: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test failure: LoadCustomersTest could not create instance of ALF.DVDCentral.PL.Test.utCustomer.
+- Root cause: System.IO.FileNotFoundException — appsettings.json was not found and is required.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes:
+- Add appsettings.json to the test project and set its file property "Copy to Output Directory" to "Copy always" or "Copy if newer".
+- Or modify the test/project configuration to make the settings file optional or supply configuration values another way (environment variables, test-specific config).
+- Verify the test's working directory if the file is located elsewhere.
+19:10:05: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadCustomersTest : Project-05.
+19:10:05: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadCustomersTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:10:06: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:10:06: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test "DeleteTest" failed because the test framework could not create an instance of class ALF.DVDCentral.PL.Test.utRating.
+- Root cause: System.IO.FileNotFoundException — the configuration file "appsettings.json" is missing and declared non-optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes:
+- Add appsettings.json to the test project and set its "Copy to Output Directory" to "Copy if newer" or "Always", or
+- Make the configuration optional or provide an alternative configuration source for tests.
+19:10:12: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05.
+19:10:12: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : DeleteTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:10:13: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:10:13: Attachment added successfully.
+Summary from Copilot: Summary:
+- Test "LoadIdTest" failed because the test framework could not create an instance of class ALF.DVDCentral.PL.Test.utGenre.
+- Root cause: System.IO.FileNotFoundException — the required configuration file "appsettings.json" was not found and is marked as not optional.
+- Expected path: C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Suggested fixes (brief):
+- Add appsettings.json to the test project's output (set as Content and "Copy to Output Directory" = Copy always/if newer), or
+- Make the configuration optional in code or provide the required settings via another configuration source.
+19:10:18: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05.
+19:10:18: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:10:19: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:10:19: Attachment added successfully.
+Summary from Copilot: A unit test (LoadByIdTest) failed to instantiate the test class ALF.DVDCentral.PL.Test.utRating. Cause: System.IO.FileNotFoundException — the required configuration file appsettings.json was not found (expected at C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json).
+19:10:24: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : LoadByIdTest : Project-05.
+19:10:24: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : LoadByIdTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:10:25: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:10:25: Attachment added successfully.
+Summary from Copilot: A unit test (InsertTest) failed to create an instance of ALF.DVDCentral.PL.Test.utDirector because a required configuration file, appsettings.json, was not found. The runtime expected the file at:
+C:\Projects\10152108-1-2026spring\Freimuth, Alexander\DVDCentral\ALF.DVDCentral.PL.Test\bin\Debug\net10.0\appsettings.json
+
+Fixes: add the file to that output folder (or include it in the project with "Copy to output directory"), make the configuration optional, or adjust the test's configuration/loading code.
+19:10:29: No work item found with the title ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05.
+19:10:29: Creating Bug...ALF.DVDCentral.PL.Test : utBase.cs : InsertTest : Project-05
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "$id": "1",
+  "innerException": null,
+  "message": "You must pass a valid patch document in the body of the request.",
+  "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",
+  "typeKey": "VssPropertyValidationException",
+  "errorCode": 0,
+  "eventId": 3000
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException, Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,   "eventId": 3000 }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:96:26
+Line |
+  96 |  … response = (Invoke-RestMethod -Uri $baseUrl -Method Post -ContentType …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "$id": "1",   "innerException": null,   "message": "You must pass a valid patch document in the body of
+     | the request.",   "typeName": "Microsoft.VisualStudio.Services.Common.VssPropertyValidationException,
+     | Microsoft.VisualStudio.Services.Common",   "typeKey": "VssPropertyValidationException",   "errorCode": 0,  
+     | "eventId": 3000 }
+
+19:10:29: Adding attachment utBase.cs to Work Item ID:
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "count": 1,
+  "value": {
+    "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."
+  }
+}"
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+Invoke-RestMethod: C:\DevOps\Create-WorkItem.ps1:124:32
+Line |
+ 124 |  … Response = (Invoke-RestMethod -Uri $workItemUrl -Method Patch -Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     |  {   "count": 1,   "value": {     "Message": "No HTTP resource was found that matches the request URI
+     | \u0027https://alfreimuth.visualstudio.com/DVDCentral/_apis/wit/workitems/?api-version=7.0\u0027."   } }
+
+19:10:29: Attachment added successfully.
+19:10:34: Missing Test File: testResults.trx
+19:10:34: Solution Test Results:                                    Passed: 68 Failed: 42
+19:10:36: Updating grade for In-Class Project+%235 for 500211023 in 10152108-1-2026spring to 0
 **********************
 PowerShell transcript end
-End time: 20260308143136
+End time: 20260329191036
 **********************
