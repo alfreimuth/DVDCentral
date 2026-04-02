@@ -94,6 +94,9 @@ internal class Program
                         string message = Console.ReadLine();
                         signalRClient.SendMessageToChannel(user, message);
                         break;
+                    case "ab": 
+                        Console.WriteLine(ChatWithAI());
+                        break;
                     case "x":
                         break;
 
@@ -125,6 +128,7 @@ internal class Program
         Console.WriteLine("Summarize with copilot (p)");
         Console.WriteLine("Send a Message (s)");
         Console.WriteLine("Get next move from copilot (t)");
+        Console.WriteLine("AI Chat (ab)");
         Console.WriteLine("Exit (x)");
 
         string operation = Console.ReadLine();
@@ -268,4 +272,37 @@ internal class Program
         string summary = jsonResponse["choices"]?[0]?["message"]?["content"]?.ToString();
         return summary;
     }
+
+    public static string ChatWithAI()
+    {
+        string apiKey = "Ai09EQGPPJeRhqrN9iyVG11TWDAhHjJmhweBiFWn60IDRrQKWBY2JQQJ99CCACYeBjFXJ3w3AAABACOGXSO7";
+        string endpoint = "https://ai-500211023.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2025-01-01-preview";
+
+        Console.WriteLine("Please send your message");
+
+        string inputText = Console.ReadLine();
+
+        var requestBody = new
+        {
+            messages = new[]
+            {
+                new { role = "system", content = "You are a know-it-all assistant that responds snarkily." },
+                new { role = "user", content = $"Respond to this: {inputText}" }
+            }
+        };
+
+        using var httpClient = new HttpClient();
+        httpClient.DefaultRequestHeaders.Add("api-key", apiKey);
+
+        var jsonBody = JObject.FromObject(requestBody).ToString();
+        var content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+        var response = httpClient.PostAsync(endpoint, content);
+        var responseString = response.Result.Content.ReadAsStringAsync();
+        var jsonResponse = JObject.Parse(responseString.Result);
+
+        string summary = jsonResponse["choices"]?[0]?["message"]?["content"]?.ToString();
+        return summary;
+    }
+
 }
