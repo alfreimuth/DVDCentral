@@ -45,6 +45,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.PWA", "ALF.D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ALF.DVDCentral.Blazor", "ALF.DVDCentral.Blazor\ALF.DVDCentral.Blazor.csproj", "{66C18C0F-002A-4745-A0CE-A74694C35DA8}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{AF58FA03-6BFE-437E-8B25-EC58022B8D64}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -136,6 +138,13 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B18D4C73-303C-4318-B45C-D0AFCE2F24AA} = {AF58FA03-6BFE-437E-8B25-EC58022B8D64}
+		{F620EE24-32F0-47CC-8C62-2C12BBD682F2} = {AF58FA03-6BFE-437E-8B25-EC58022B8D64}
+		{7BFB9BF0-1491-4F71-92F1-6E84671710BE} = {AF58FA03-6BFE-437E-8B25-EC58022B8D64}
+		{AC18DB28-FD82-4A4B-B08E-9DFF7CD290FE} = {AF58FA03-6BFE-437E-8B25-EC58022B8D64}
+		{4A8F6AB9-CB0F-4DFE-9B5F-1B6D8ED37D7C} = {AF58FA03-6BFE-437E-8B25-EC58022B8D64}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {67B605C5-C853-4945-AC73-D06FE63E6D39}

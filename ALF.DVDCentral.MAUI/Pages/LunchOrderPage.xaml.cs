@@ -1,5 +1,7 @@
 using BDF.LunchOrder.BL;
 using BDF.LunchOrder.BL.Models;
+using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models;
 
 namespace ALF.DVDCentral.MAUI
 {
@@ -29,19 +31,46 @@ namespace ALF.DVDCentral.MAUI
             //btnSendMessage.BeginInvoke((Action)(() => this.Text = e.Message));
 
             MainThread.BeginInvokeOnMainThread((Action)(() => Title = e.User + " ordered: " + e.Message));
+
+            var request = new NotificationRequest
+            {
+                Title = $"New Message From {e.User}",
+                Description = $"{e.Message}",
+                ReturningData = "Returning Data",
+                Schedule = new NotificationRequestSchedule
+                {
+                    NotifyTime = DateTime.Now.AddSeconds(5)
+                }
+            };
+
+
+#if ANDROID
+            if (!LocalNotificationCenter.Current.AreNotificationsEnabled().Result)
+            {
+                if (LocalNotificationCenter.Current.RequestNotificationPermission().Result)
+                {
+                    LocalNotificationCenter.Current.Show(request);
+                }
+            }
+            else
+            {
+                LocalNotificationCenter.Current.Show(request);
+            }
+#endif
         }
 
-        async void OnButtonClicked(object sender, EventArgs e)
-        {
-            string user = "Alex_F.MAUI";
-            LunchItem mainDish = mainDishes[whichMainDish];
-            string hubAddress = "https://fvtcdp.azurewebsites.net/BingoHub";
-            var signalRClient = new SignalRClient(hubAddress);
-            signalRClient.CallSignalR += new SignalRClient.SignalREventHandler(trigger_CallSignalR);
 
-            signalRClient.ConnectToChannel(user);
-            signalRClient.SendMessageToChannel(user, mainDish.Description);
-        }
+            async void OnButtonClicked(object sender, EventArgs e)
+                {
+                    string user = "Alex_F.MAUI";
+                    LunchItem mainDish = mainDishes[whichMainDish];
+                    string hubAddress = "https://fvtcdp.azurewebsites.net/BingoHub";
+                    var signalRClient = new SignalRClient(hubAddress);
+                    signalRClient.CallSignalR += new SignalRClient.SignalREventHandler(trigger_CallSignalR);
+
+                    signalRClient.ConnectToChannel(user);
+                    signalRClient.SendMessageToChannel(user, mainDish.Description);
+                }
 
         public delegate void SignalREventHandler(object sender, SignalREventArgs e);
         public event SignalREventHandler CallSignalR;
