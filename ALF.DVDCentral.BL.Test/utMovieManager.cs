@@ -1,4 +1,5 @@
 ﻿using ALF.DVDCentral.PL.Entities;
+using DocumentFormat.OpenXml.Bibliography;
 using FVTC.Utility.Reporting;
 using Microsoft.Extensions.Options;
 
@@ -17,6 +18,13 @@ namespace ALF.DVDCentral.BL.Test
             Excel.ExportToExcel(data, "Movies.xlsx");
 
             //Excel.ExportToExcel(movies, "Movies.xlsx");
+        }
+
+        [TestMethod]
+        public async Task LoadSPTest()
+        {
+            var movies = await new MovieManager(options, logger).LoadAsync<spGetMoviesResult>("spGetMovies");
+            Assert.AreEqual(7, movies.Count);
         }
 
         [TestMethod]
